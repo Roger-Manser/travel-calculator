@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v6.8 – Modell-Dropdown in Einstellungen -->
+<!-- Gallus Travel Calculator v6.9 – Bugfix Techniker hinzufügen/löschen -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="6.8">
+<meta name="app-version" content="6.9">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -443,8 +443,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '6.8';
+const APP_VERSION = '6.9';
 const VERSION_HISTORY = [
+  { v: '6.9', d: '2026-11-30', t: '10:45', items: [
+    'Bugfix: Techniker hinzufügen und löschen markiert den Einsatz jetzt korrekt als geändert (changed())',
+    'Bugfix: ✕-Button und Techniker-Dropdown lösten keinen Speichern-Hinweis aus',
+  ] },
   { v: '6.8', d: '2026-11-30', t: '06:31', items: [
     'Modell-Auswahl in Einstellungen: Dropdown statt Textfeld (Haiku 5.5, Sonnet 5.5, Opus 5.5, Legacy)',
   ] },
@@ -1407,7 +1411,7 @@ function onForm(ev) {
   const t = ev.target;
   if (t.dataset.tadd !== undefined) {
     if (ev.type !== 'change' || !t.value) return;
-    if (!E.techs.some(x => x.id === t.value)) { E.techs.push({ id: t.value, flug: '' }); autoRoles(); }
+    if (!E.techs.some(x => x.id === t.value)) { E.techs.push({ id: t.value, flug: '' }); autoRoles(); changed(); }
     renderTechPick();
   } else if (t.dataset.tk !== undefined) {
     const x = E.techs.find(x => x.id === t.dataset.tk); if (x) { x.klasse = t.value; if (ev.type === 'change') renderTechPick(); }
@@ -3421,7 +3425,7 @@ function checkVersion() {
 /* ---------- Events ---------- */
 $('calcForm').addEventListener('input', onForm);
 $('calcForm').addEventListener('change', onForm);
-$('techPick').addEventListener('click', ev => { const rm = ev.target.closest('[data-trem]'); if (rm) { E.techs = E.techs.filter(x => x.id !== rm.dataset.trem); renderTechPick(); render(); return; } if (ev.target.closest('[data-tclean]')) { E.techs = E.techs.filter(x => techById(x.id)); renderTechPick(); render(); return; } const ab = ev.target.closest('[data-tauto]'); if (ab) { const kid = E.kundeId; if (kid) evalAutoZiel(ab.dataset.tauto, kid); } });
+$('techPick').addEventListener('click', ev => { const rm = ev.target.closest('[data-trem]'); if (rm) { E.techs = E.techs.filter(x => x.id !== rm.dataset.trem); changed(); renderTechPick(); render(); return; } if (ev.target.closest('[data-tclean]')) { E.techs = E.techs.filter(x => techById(x.id)); changed(); renderTechPick(); render(); return; } const ab = ev.target.closest('[data-tauto]'); if (ab) { const kid = E.kundeId; if (kid) evalAutoZiel(ab.dataset.tauto, kid); } });
 $('calcForm').addEventListener('click', ev => {
   if (ev.target.closest('#btnProfApi') && LAST && LAST.p) evalProfile(LAST.p.id);
   if (ev.target.closest('#btnRefreeze')) {
