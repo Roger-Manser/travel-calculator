@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.3 – Bugfix Modell-Fallback auf Haiku statt Sonnet -->
+<!-- Gallus Travel Calculator v7.5 – posOf Auto-Modus Fix; kein Mietwagen vor Ort bei Direktfahrt -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.3">
+<meta name="app-version" content="7.5">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -86,6 +86,8 @@ tr.grp td{background:var(--card2);font-weight:600;color:var(--brand-2)}
 .msgs li{padding:6px 10px;border-radius:7px;margin-bottom:6px;font-size:13px}
 .msgs .err{background:var(--errBg);color:var(--errTx)}
 .msgs .warn{background:var(--warnBg);color:var(--warnTx)}
+.msgs .info{background:var(--card2);color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
 .muted{color:var(--muted);font-size:12.5px}
 .warnTxt{color:var(--amber)}
 .tbl-edit input,.tbl-edit select{padding:5px 7px}
@@ -247,6 +249,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <button class="btn sec" id="btnUseApi" hidden>Mit API neu kalkulieren</button>
       <label class="chk" style="margin:0"><input type="checkbox" id="autoRes">bei neuem Einsatz automatisch</label>
       <button class="btn sec" id="btnResearchStop" hidden>Abbrechen</button>
+      <span id="resSpinner" hidden style="display:none;align-items:center;gap:6px;color:var(--brand-2)"><span style="animation:spin 1s linear infinite;display:inline-block;font-size:16px">⏳</span> läuft …</span>
       <span class="muted" id="resStatus"></span>
     </div>
     <div id="resResult" hidden style="margin-top:12px">
@@ -443,8 +446,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.3';
+const APP_VERSION = '7.5';
 const VERSION_HISTORY = [
+  { v: '7.5', d: '2026-11-30', t: '13:30', items: [
+    'Bugfix: Auto-Modus km-Kosten landeten in der Kundenansicht fälschlicherweise in der Flug-Kategorie → Kilometerpreis und km-Zahl nun korrekt',
+    'Bugfix: Wenn alle Techniker mit eigenem Auto direkt zum Kunden fahren, wird kein Mietwagen vor Ort mehr kalkuliert',
+    'Bezeichnung: Fahrzeugkosten bei Direktfahrt (Auto-Modus) klar getrennt von Mietwagen',
+  ] },
+  { v: '7.4', d: '2026-11-30', t: '13:02', items: [
+    'Maschinentyp nicht erfasst: Meldung ist jetzt nur noch ein grauer Info-Hinweis statt Warnung (Stundensatz gilt trotzdem)',
+    'Online-Recherche: drehendes Sanduhr-Symbol zeigt sofort an, dass eine Recherche läuft',
+  ] },
   { v: '7.3', d: '2026-11-30', t: '12:57', items: [
     'Bugfix: Modell-Fallback war in zwei Stellen noch "claude-sonnet-5-5" statt "claude-haiku-5-5" – wurde immer Sonnet verwendet wenn Einstellung leer war',
   ] },
@@ -1669,7 +1681,7 @@ function calc() {
 function calcCore() {
   readForm();
   const R = DATA.rates, msgs = [], lines = [];
-  const err = m => msgs.push(['err', m]), warn = m => msgs.push(['warn', m]);
+  const err = m => msgs.push(['err', m]), warn = m => msgs.push(['warn', m]), info = m => msgs.push(['info', m]);
   const a = aufgabe(), k = kunde();
   if (!a) warn('Aufgabe wählen.');
   if (!k) warn('Kunde wählen.');
@@ -1683,13 +1695,15 @@ function calcCore() {
   const valid = E.techs.map(x => ({ sel: x, t: techById(x.id) })).filter(x => x.t);
   if (valid.length < E.techs.length) warn('Mindestens ein ausgewählter Techniker existiert nicht mehr.');
   if (!valid.length) warn('Mindestens einen Techniker auswählen.');
-  valid.filter(x => techFitsMasch(x.t) === false).forEach(x => warn(`${x.t.name} ist nicht für den Maschinentyp «${((R.maschinen || []).find(m => m.id === E.maschId) || {}).name}» erfasst.`));
+  valid.filter(x => techFitsMasch(x.t) === false).forEach(x => info(`${x.t.name} ist nicht für den Maschinentyp «${((R.maschinen || []).find(m => m.id === E.maschId) || {}).name}» erfasst – Stundensatz gilt trotzdem.`));
   if (a && a.art && valid.length && !valid.some(x => (x.t.arten || []).includes(a.art))) warn(`«${a.name}» benötigt einen ${a.art} – keiner der gewählten Techniker hat diese Art.`);
   const S = schedule(valid, msgs);
   E.rueck = S.ok && isFinite(S.last) ? isoOf(S.last) : '';
   const dist = k ? num(k.distanzKm) : NaN, abKm = num(R.carAbKm);
+  const allAuto = valid.length > 0 && valid.every(x => x.sel.reiseModus === 'auto');
   let car, carWhy;
-  if (E.carMode === 'ja') { car = true; carWhy = 'Mietwagen: manuell ja'; }
+  if (allAuto) { car = false; carWhy = 'Kein Mietwagen: alle Techniker reisen mit eigenem Auto direkt zum Kunden'; }
+  else if (E.carMode === 'ja') { car = true; carWhy = 'Mietwagen: manuell ja'; }
   else if (E.carMode === 'nein') { car = false; carWhy = 'Mietwagen: manuell nein – Taxi'; }
   else if (isFinite(dist) && isFinite(abKm)) { car = dist >= abKm; carWhy = `Mietwagen automatisch: Distanz ${fmt0(dist)} km ${car ? '≥' : '<'} ${fmt0(abKm)} km → ${car ? 'Mietwagen' : 'Taxi'}`; }
   else { car = true; carWhy = 'Mietwagen automatisch: Distanz unbekannt → Mietwagen'; }
@@ -2005,7 +2019,7 @@ function posOf(l) {
   if (l.cat === 'Überstunden') return l.lvl === 2 ? 'ot2' : 'ot';
   if (l.cat === 'Spesen') return 'allow';
   if (l.cat === 'Hotel') return 'acc';
-  if (/^Mietwagen Kilometer|^Privatauto/.test(l.name)) return 'carkm';
+  if (l.cat === 'Fahrt (Auto)' || /^Mietwagen Kilometer|^Privatauto|^Direktfahrt/.test(l.name)) return 'carkm';
   if (l.name === 'Mietwagen') return 'rental';
   if (l.cat === 'Nebenkosten') return 'other';
   return 'flight';
@@ -2234,7 +2248,8 @@ function render() {
   const CORDER = CATS;
   $('catTable').tBodies[0].innerHTML = CORDER.filter(c => r.cats[c] !== undefined).map(c => `<tr><td>${esc(c)}</td><td class="num">${fmt(r.cats[c])}</td></tr>`).join('') + `<tr class="total"><td>Total</td><td class="num">CHF ${fmt(r.total)}</td></tr>`;
   const eurX = num(DATA.rates.fx.EUR), eurTxt = !r.CH && eurX > 0 ? ` <span class="muted" style="font-weight:400">≈ EUR ${fmt(r.total / eurX)}</span>` : '';
-  $('costSum').textContent = `CHF ${fmt(r.total)}${r.msgs.length ? ` · ${r.msgs.length} Hinweis${r.msgs.length > 1 ? 'e' : ''}` : ''}`;
+  const warnCount = r.msgs.filter(([t]) => t !== 'info').length;
+  $('costSum').textContent = `CHF ${fmt(r.total)}${warnCount ? ` · ${warnCount} Hinweis${warnCount > 1 ? 'e' : ''}` : ''}`;
   $('costTable').tBodies[0].innerHTML = linesHtml(r.lines, true) + `<tr class="total"><td colspan="3">Total${r.valid.length > 1 ? ` (${r.valid.length} Techniker)` : ''}${r.sonder ? ' – nach Preisliste (Vergleich)' : ''}</td><td class="num">CHF ${fmt(r.total)}${eurTxt}</td></tr>`;
   const sb = $('sonderBox');
   if (r.sonder) {
@@ -3260,7 +3275,7 @@ Fasse vor dem Ergebnis höchstens in 2–3 Sätzen zusammen. Antworte am Schluss
   "quellen": [ { "titel": "", "url": "https://…" } ]
 }`;
 }
-function setResBusy(b) { $('btnResearch').disabled = b; $('btnResearchStop').hidden = !b; }
+function setResBusy(b) { $('btnResearch').disabled = b; $('btnResearchStop').hidden = !b; const sp = $('resSpinner'); sp.hidden = !b; sp.style.display = b ? 'inline-flex' : 'none'; }
 async function runResearch(isAuto) {
   if (!CFG.ai.key.trim()) { toast('Bitte zuerst den Anthropic API-Key in den Einstellungen erfassen'); showTab('settings'); return; }
   const r = calc();
