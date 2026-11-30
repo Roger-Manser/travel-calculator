@@ -4240,12 +4240,20 @@
    "tout": 8502,
    "srch": 5,
    "updatedAt": 1796039168647
+  },
+  {
+   "id": "api-mx37iam5vgbuk",
+   "typ": "stand",
+   "at": 1796039436605,
+   "usd": 19.22,
+   "text": "",
+   "updatedAt": 1796039436605
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796039168651,
+ "updatedAt": 1796039436605,
  "reiseCache": {
   "flug": [],
   "transfer": [],
