@@ -4196,12 +4196,23 @@
    "tout": 2096,
    "srch": 2,
    "updatedAt": 1796039040798
+  },
+  {
+   "id": "api-mx379zhp2p0sa",
+   "typ": "use",
+   "at": 1796039048941,
+   "usd": 0.08,
+   "text": "Direktfahrt Johannes Strauss→Kraemer Druck GmbH",
+   "tin": 22300,
+   "tout": 1543,
+   "srch": 2,
+   "updatedAt": 1796039048941
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796039040803,
+ "updatedAt": 1796039048944,
  "reiseCache": {
   "flug": [],
   "transfer": [],
