@@ -3723,14 +3723,32 @@
    "id": "mx37653mdm7li",
    "name": "Kraemer Druck GmbH",
    "adresse": "Kordelweg 9",
-   "land": "DE",
-   "ort": "54470 Bernkastel-Kues",
+   "land": "Deutschland",
+   "ort": "Bernkastel-Kues (Andel), 54470",
    "profileId": "de",
-   "flughafen": "",
-   "flughafenName": "",
-   "distanzKm": "",
-   "fahrzeitMin": "",
-   "updatedAt": 1796038915803
+   "flughafen": "LUX",
+   "flughafenName": "Luxemburg-Findel",
+   "distanzKm": 80,
+   "fahrzeitMin": 60,
+   "updatedAt": 1796038938918,
+   "waehrung": "EUR",
+   "alternativen": [
+    {
+     "iata": "HHN",
+     "name": "Flughafen Hahn (Frankfurt-Hahn)",
+     "distanz_km": 30
+    },
+    {
+     "iata": "FRA",
+     "name": "Frankfurt am Main",
+     "distanz_km": null
+    }
+   ],
+   "bemerkung": "PLZ 54470 und Ortsteil Andel ergänzt, da in der Anfrage nicht angegeben. Distanz und Fahrzeit sind Richtwerte (Luxemburg), Hahn-Distanz ebenfalls Richtwert, Fahrzeit nicht geprüft. Hahn ist näher, hat aber vor allem wenige Linienverbindungen. Frankfurt-Distanz nicht ermittelt, Zugfahrt ca. 3 h.",
+   "calcStand": {
+    "at": 1796038938918,
+    "src": "api"
+   }
   }
  ],
  "apiLog": [
@@ -4156,12 +4174,23 @@
    "usd": 19.46,
    "text": "",
    "updatedAt": 1796034431776
+  },
+  {
+   "id": "api-mx377mlep2o8s",
+   "typ": "use",
+   "at": 1796038938914,
+   "usd": 0.1742,
+   "text": "Kunde Kraemer Druck GmbH",
+   "tin": 49942,
+   "tout": 4435,
+   "srch": 3,
+   "updatedAt": 1796038938914
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796038915803,
+ "updatedAt": 1796038938918,
  "reiseCache": {
   "flug": [],
   "transfer": [],
