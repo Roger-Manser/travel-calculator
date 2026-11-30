@@ -4097,10 +4097,21 @@
    "tout": 3449,
    "srch": 3,
    "updatedAt": 1796028611764
+  },
+  {
+   "id": "api-mx317w3xtmse9",
+   "typ": "use",
+   "at": 1796028873549,
+   "usd": 0.1795,
+   "text": "Kunde Smurfit Westrock Consumer Packaging",
+   "tin": 51428,
+   "tout": 4664,
+   "srch": 3,
+   "updatedAt": 1796028873549
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028611764
+ "updatedAt": 1796028873549
 }
