@@ -3721,7 +3721,7 @@
   },
   {
    "id": "mx37653mdm7li",
-   "name": "Neuer Kunde",
+   "name": "Kraemer Druck GmbH",
    "adresse": "",
    "land": "",
    "ort": "",
@@ -3730,7 +3730,7 @@
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796038869586
+   "updatedAt": 1796038872020
   }
  ],
  "apiLog": [
@@ -4161,7 +4161,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796038869586,
+ "updatedAt": 1796038872020,
  "reiseCache": {
   "flug": [],
   "transfer": [],
