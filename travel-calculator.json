@@ -3693,13 +3693,13 @@
    "name": "Smurfit Westrock Consumer Packaging",
    "adresse": "Unit 12 Arndale Road, Ham, Wick,",
    "land": "GB",
-   "ort": "",
+   "ort": "BN17 7HD",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796028536361
+   "updatedAt": 1796028549298
   }
  ],
  "apiLog": [
@@ -4067,5 +4067,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028536361
+ "updatedAt": 1796028549298
 }
