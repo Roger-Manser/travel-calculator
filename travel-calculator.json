@@ -3692,14 +3692,14 @@
    "id": "mx30yf6uj0ujb",
    "name": "Smurfit Westrock Consumer Packaging",
    "adresse": "",
-   "land": "",
+   "land": "GB",
    "ort": "",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796028508816
+   "updatedAt": 1796028515985
   }
  ],
  "apiLog": [
@@ -4067,5 +4067,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028508816
+ "updatedAt": 1796028515985
 }
