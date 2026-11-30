@@ -3706,13 +3706,13 @@
    "name": "Smurfit Westrock Consumer Packaging",
    "adresse": "Unit 12 Arndale Road, Ham, Wick,",
    "land": "GB",
-   "ort": "BN17 7HD Littlehampton",
+   "ort": "BN17 7HD Littlehampton, West Sussex",
    "profileId": "mx311t6ye23x3",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796028589834
+   "updatedAt": 1796028922412
   }
  ],
  "apiLog": [
@@ -4113,5 +4113,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028873549
+ "updatedAt": 1796028922412
 }
