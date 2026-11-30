@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.0 – Standard-Modell Haiku 5.5 -->
+<!-- Gallus Travel Calculator v7.1 – Card-Zusammenfassungen im Kalkulations-Tab -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.0">
+<meta name="app-version" content="7.1">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -152,7 +152,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     </div>
   </div>
   <div id="calcForm">
-    <div class="card"><h2>Einsatz</h2>
+    <div class="card"><h2>Einsatz <span class="csum" id="csumEinsatz"></span></h2>
       <div class="grid">
         <label>Aufgabe<select id="f_aufgabeId"></select></label>
         <label>Kunde<select id="f_kundeId"></select></label>
@@ -168,11 +168,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <div class="muted" id="kundeInfo" style="margin-top:8px"></div>
       <div id="frozenInfo" class="ro" style="margin-top:10px" hidden></div>
     </div>
-    <div class="card"><h2>Techniker</h2>
+    <div class="card"><h2>Techniker <span class="csum" id="csumTechniker"></span></h2>
       <div id="techPick"></div>
       <p class="muted" style="margin:8px 0 0" id="klasseInfo"></p>
     </div>
-    <div class="card"><h2>Reise &amp; Einsatzdauer</h2>
+    <div class="card"><h2>Reise &amp; Einsatzdauer <span class="csum" id="csumReise"></span></h2>
       <div class="grid g4">
         <label>Anreise (Datum)<input type="date" id="f_ab"></label>
         <label><span id="lblInst">Installation</span> (Arbeitstage vor Ort)<input id="f_instTage" inputmode="numeric"></label>
@@ -191,14 +191,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       </div>
       <div class="muted" id="carInfo" style="margin-top:8px"></div>
     </div>
-    <div class="card"><h2>Ablauf &amp; Tage</h2>
+    <div class="card"><h2>Ablauf &amp; Tage <span class="csum" id="csumAblauf"></span></h2>
       <div class="muted" id="phaseInfo" style="margin-bottom:8px"></div>
       <div style="overflow-x:auto">
       <table id="schedTable"><thead><tr><th>Techniker</th><th>Rolle</th><th>Anreise</th><th>Arbeit vor Ort</th><th>Rückreise</th><th class="num">Hotelnächte</th><th class="num">Spesentage</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="muted" id="daysInfo" style="margin-top:8px"></div>
     </div>
-    <div class="card"><h2>Sätze für diesen Einsatz</h2>
+    <div class="card"><h2>Sätze für diesen Einsatz <span class="csum" id="csumSaetze"></span></h2>
       <p class="muted" style="margin-top:0">Stundensatz aus den Stammdaten, Spesen sowie Hotel, Mietwagen und Taxi aus dem Länderprofil. Fehlen die Länderprofil-Sätze, ermittelt sie die API und legt sie im Länderprofil ab. Ein Wert hier überschreibt das Länderprofil nur für diesen Einsatz. Beträge in Profilwährung <b id="curLbl"></b>.</p>
       <div class="grid">
         <div><label>Stundensatz (Stammdaten)</label><div class="ro" id="stdInfo"></div></div>
@@ -443,8 +443,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.0';
+const APP_VERSION = '7.1';
 const VERSION_HISTORY = [
+  { v: '7.1', d: '2026-11-30', t: '11:14', items: [
+    'Kalkulations-Cards: kompakte Zusammenfassung wird rechtsbündig im Titel angezeigt wenn die Gruppe geschlossen ist',
+    'Einsatz: Aufgabe · Kunde · Ort · Maschine',
+    'Techniker: Namen der ausgewählten Techniker',
+    'Reise: Datum · Tage · Mietwagen/Taxi',
+    'Ablauf: Zeitraum · Hotelnächte',
+    'Sätze: Stundensatz · Länderprofil',
+  ] },
   { v: '7.0', d: '2026-11-30', t: '10:57', items: [
     'Standard-Modell für Recherchen geändert: Haiku 5.5 statt Sonnet 5.5 (20× günstiger)',
     'Automatische Migration: bestehende Einstellungen werden auf Haiku 5.5 umgestellt',
@@ -2154,6 +2162,44 @@ function linesHtml(lines, coll) {
   });
   return h;
 }
+function updateCardSums(r) {
+  // Einsatz: Aufgabe · Kunde · Maschine (wenn Platz)
+  const a = r.a, k = r.k;
+  const parts = [a ? a.name : null, k ? k.name : null];
+  if (k && k.ort) parts.push(k.ort + (k.land ? ', ' + k.land : ''));
+  if (E.maschId) { const m = (DATA.rates.maschinen || []).find(x => x.id === E.maschId); if (m) parts.push(m.name); }
+  $('csumEinsatz').textContent = parts.filter(Boolean).join(' · ') || '';
+
+  // Techniker: Namen, kommagetrennt
+  const techNames = E.techs.map(s => { const t = techById(s.id); return t ? t.name.split(' ')[0] : '?'; });
+  $('csumTechniker').textContent = techNames.length ? techNames.join(', ') : '–';
+
+  // Reise & Einsatzdauer: Datum · Tage Bezeichnung · Mietwagen?
+  const ab = E.ab ? fmtDate(E.ab) : '';
+  const instT = num(E.instTage), trainT = num(E.trainTage);
+  const tage = [
+    instT > 0 ? instT + ' T. ' + r.S.P1 : null,
+    E.training && trainT > 0 ? trainT + ' T. Training' : null,
+  ].filter(Boolean).join(' + ');
+  const mw = E.carMode === 'ja' ? ' · Mietwagen' : E.carMode === 'nein' ? ' · Taxi' : '';
+  $('csumReise').textContent = [ab, tage, mw ? mw.slice(3) : null].filter(Boolean).join(' · ') || '';
+
+  // Ablauf & Tage: Anreise – Rückreise · N Hotelnächte
+  const S = r.S;
+  if (S.ok && S.first && S.last) {
+    const nights = S.per.reduce((n, x) => n + (x.nights || 0), 0);
+    $('csumAblauf').textContent = `${dShort(S.first)} – ${dShort(S.last)} · ${nights} Nacht${nights !== 1 ? 'e' : ''}`;
+  } else {
+    $('csumAblauf').textContent = ab || '';
+  }
+
+  // Sätze: Stundensatz · Profil
+  const stdParts = [];
+  if (isFinite(r.stV) && r.stV > 0) stdParts.push(`${r.stCur} ${fmt(r.stV)}/h`);
+  if (r.p) stdParts.push(r.p.name);
+  $('csumSaetze').textContent = stdParts.join(' · ') || '';
+}
+
 function render() {
   const r = calc(); LAST = r;
   $('curLbl').textContent = curLabel(r.cur);
@@ -2209,6 +2255,7 @@ function render() {
       + ` <button class="btn sec sm" type="button" id="btnRefreeze">Auf aktuelle Sätze aktualisieren</button>`;
   } else fz.hidden = true;
   renderOffer(r);
+  updateCardSums(r);
   saveDraft(); updateEditState(); renderResearch(); renderFlugLog(); maybeAutoResearch(r);
 }
 
