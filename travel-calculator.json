@@ -3724,13 +3724,13 @@
    "name": "Kraemer Druck GmbH",
    "adresse": "Kordelweg 9",
    "land": "DE",
-   "ort": "",
+   "ort": "54470",
    "profileId": "de",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796038898588
+   "updatedAt": 1796038905524
   }
  ],
  "apiLog": [
@@ -4161,7 +4161,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796038898588,
+ "updatedAt": 1796038905524,
  "reiseCache": {
   "flug": [],
   "transfer": [],
