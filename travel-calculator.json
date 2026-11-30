@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-11-23",
   "verantwortlich": "",
-  "updatedAt": 1796016970540,
+  "updatedAt": 1796028589834,
   "profiles": [
    {
     "id": "ch",
@@ -220,13 +220,26 @@
     },
     "apiBemerkung": "Spanien nutzt den Euro, daher keine Umrechnung. Hotel auf Basis INE-Durchschnitt Oktober 2026 (3 bis 4 Sterne, 100 bis 131 EUR). Mietwagen aus Portalen (Kompaktklasse ca. 26 bis 34 EUR/Tag, Wochenmiete). Treibstoff: Benzin 1,63 und Diesel 1,83 EUR/l (Nov. 2026), km-Gebuehr meist keine. Taxipreis ist eine Schaetzung (keine Quelle gefunden), je nach Stadt 35 bis 55 EUR.",
     "landesWaehrung": "EUR"
+   },
+   {
+    "id": "mx311t6ye23x3",
+    "name": "GB",
+    "cur": "EUR",
+    "erfV2": true,
+    "merged": true,
+    "hotel": "",
+    "car": "",
+    "spesen": 0,
+    "nk": 0,
+    "taxi": ""
    }
   ],
   "fx": {
    "CHF": 1,
    "EUR": 0.9157,
    "USD": 0.8357,
-   "MXN": 0.0428
+   "MXN": 0.0428,
+   "GBP": ""
   },
   "classes": [
    {
@@ -3694,12 +3707,12 @@
    "adresse": "Unit 12 Arndale Road, Ham, Wick,",
    "land": "GB",
    "ort": "BN17 7HD Littlehampton",
-   "profileId": "",
+   "profileId": "mx311t6ye23x3",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796028561409
+   "updatedAt": 1796028589834
   }
  ],
  "apiLog": [
@@ -4078,5 +4091,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028582231
+ "updatedAt": 1796028589834
 }
