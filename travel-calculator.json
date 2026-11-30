@@ -2735,17 +2735,22 @@
     "all|flight": {
      "cur": "EUR",
      "ppu": 1500
+    },
+    "all|acc": {
+     "cur": "EUR",
+     "ppu": 120
     }
    },
    "useApi": false,
    "ovSrc": {},
    "createdAt": 1795439866048,
-   "updatedAt": 1795440443792,
-   "total": 21957.340735000005,
+   "updatedAt": 1796033111168,
+   "total": 21800.528364999995,
    "ofTotal": 25300.5,
    "ofCur": "EUR",
    "ofEdited": true,
-   "ziel": "Kirgisistan"
+   "ziel": "Kirgisistan",
+   "flugLog": []
   },
   {
    "id": "mwucesd37tqm1",
@@ -4135,5 +4140,10 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796032556952
+ "updatedAt": 1796033111168,
+ "reiseCache": {
+  "flug": [],
+  "transfer": [],
+  "autoZiel": []
+ }
 }
