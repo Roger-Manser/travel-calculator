@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.1 – Card-Zusammenfassungen im Kalkulations-Tab -->
+<!-- Gallus Travel Calculator v7.3 – Bugfix Modell-Fallback auf Haiku statt Sonnet -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.1">
+<meta name="app-version" content="7.3">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -443,8 +443,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.1';
+const APP_VERSION = '7.3';
 const VERSION_HISTORY = [
+  { v: '7.3', d: '2026-11-30', t: '12:57', items: [
+    'Bugfix: Modell-Fallback war in zwei Stellen noch "claude-sonnet-5-5" statt "claude-haiku-5-5" – wurde immer Sonnet verwendet wenn Einstellung leer war',
+  ] },
+  { v: '7.2', d: '2026-11-30', t: '12:30', items: [
+    'Bugfix: Reisemodus Auto wurde nicht korrekt gespeichert – Techniker ohne gespeicherten Modus wurden immer als Flug kalkuliert',
+    'Bugfix: neuer Techniker wird mit reiseModus "flug" initialisiert (explizit gesetzt)',
+    'Bugfix: Wechsel von Flug auf Auto im Kalkulations-Tab wird jetzt korrekt persistiert (changed() fehlte)',
+    'Migration: bestehende Einsätze ohne gespeicherten reiseModus werden beim Laden auf "flug" gesetzt',
+  ] },
   { v: '7.1', d: '2026-11-30', t: '11:14', items: [
     'Kalkulations-Cards: kompakte Zusammenfassung wird rechtsbündig im Titel angezeigt wenn die Gruppe geschlossen ist',
     'Einsatz: Aufgabe · Kunde · Ort · Maschine',
@@ -1303,6 +1312,7 @@ function normE(o) {
   e.man = Object.assign({ hotel: null, car: null, spesen: null }, e.man);
   e.ov = Object.assign({ hotel: '', car: '', spesen: '', nk: '', taxi: '' }, e.ov);
   if (!Array.isArray(e.techs)) e.techs = [];
+  e.techs.forEach(s => { if (!s.reiseModus) s.reiseModus = 'flug'; }); // Migration v7.2: fehlenden reiseModus setzen
   e.ofEdit = e.ofEdit && typeof e.ofEdit === 'object' ? e.ofEdit : {};
   e.gep = e.gep || {}; e.visa = e.visa || {}; e.flugLog = Array.isArray(e.flugLog) ? e.flugLog : [];
   if (o && o.instTage === undefined && o.ab && o.rueck) { const d = Math.round((isoUTC(o.rueck) - isoUTC(o.ab)) / 864e5); if (d >= 1) e.instTage = String(d - 1); } // Migration ≤ v1.5
@@ -1425,7 +1435,7 @@ function onForm(ev) {
   const t = ev.target;
   if (t.dataset.tadd !== undefined) {
     if (ev.type !== 'change' || !t.value) return;
-    if (!E.techs.some(x => x.id === t.value)) { E.techs.push({ id: t.value, flug: '' }); autoRoles(); changed(); }
+    if (!E.techs.some(x => x.id === t.value)) { E.techs.push({ id: t.value, flug: '', reiseModus: 'flug' }); autoRoles(); changed(); }
     renderTechPick();
   } else if (t.dataset.tk !== undefined) {
     const x = E.techs.find(x => x.id === t.dataset.tk); if (x) { x.klasse = t.value; if (ev.type === 'change') renderTechPick(); }
@@ -1435,7 +1445,7 @@ function onForm(ev) {
   } else if (t.dataset.tf !== undefined) {
     const x = E.techs.find(x => x.id === t.dataset.tf); if (x) { x.flug = t.value; x.flugManuell = t.value.trim() !== ''; delete x.flugSrc; }
   } else if (t.dataset.trm !== undefined) {
-    const x = E.techs.find(x => x.id === t.dataset.trm); if (x) { x.reiseModus = t.value; renderTechPick(); render(); }
+    const x = E.techs.find(x => x.id === t.dataset.trm); if (x) { x.reiseModus = t.value; changed(); renderTechPick(); render(); }
     return;
   } else if (t.dataset.twe !== undefined) {
     const x = E.techs.find(x => x.id === t.dataset.twe); if (x) { x.heimreiseWE = t.checked; renderTechPick(); render(); }
@@ -3044,7 +3054,7 @@ function apiErr(s, j) {
 }
 let LAST_RAW = '', LAST_USD = 0;
 async function callClaude(prompt, maxUses, signal, label) {
-  const model = CFG.ai.model.trim() || 'claude-sonnet-5-5';
+  const model = CFG.ai.model.trim() || 'claude-haiku-5-5';
   const messages = [{ role: 'user', content: prompt }];
   let content = [], searches = 0, usd = 0;
   for (let i = 0; i < 4; i++) {
@@ -3387,7 +3397,7 @@ async function testApi() {
   if (!CFG.ai.key.trim()) { $('aiStatus').textContent = 'Kein API-Key erfasst.'; return; }
   $('aiStatus').textContent = 'Teste …';
   try {
-    const res = await fetch(API_URL, { method: 'POST', headers: apiHeaders(), body: JSON.stringify({ model: CFG.ai.model.trim() || 'claude-sonnet-5-5', max_tokens: 20, messages: [{ role: 'user', content: 'Antworte nur mit: OK' }] }) });
+    const res = await fetch(API_URL, { method: 'POST', headers: apiHeaders(), body: JSON.stringify({ model: CFG.ai.model.trim() || 'claude-haiku-5-5', max_tokens: 20, messages: [{ role: 'user', content: 'Antworte nur mit: OK' }] }) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(apiErr(res.status, j));
     logUsage(j.usage, 'API-Test');
