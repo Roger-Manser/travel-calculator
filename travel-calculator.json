@@ -3335,6 +3335,292 @@
    "ofEdited": true,
    "ziel": "Deutschland",
    "flugLog": []
+  },
+  {
+   "id": "mx380zdbnwbf0",
+   "name": "Zusatzwoche Unterstützung Montage",
+   "gep": {},
+   "visa": {
+    "österreich": {
+     "nationalitaet": "Österreich",
+     "benoetigt": "nein",
+     "art": "keine (EU-Freizügigkeit, nur gültiger Reisepass oder Personalausweis)",
+     "kosten_chf": 0,
+     "vorlauf_tage": 0,
+     "hinweis": "Österreicher benötigen für Einreise und Arbeit in Deutschland kein Visum und keine Aufenthaltserlaubnis. Nur bei Aufenthalt über 3 Monate ist eine Anmeldung beim Einwohnermeldeamt nötig, was bei einer Installation von 4 Tagen nicht zutrifft."
+    }
+   },
+   "aufgabeId": "a-inst",
+   "kundeId": "mx37653mdm7li",
+   "techs": [
+    {
+     "id": "mwqa1sita14sv",
+     "flug": "",
+     "role": "inst",
+     "autoZiel": {
+      "km": 905,
+      "fahrzeitH": 9,
+      "at": 1796039054551,
+      "src": "api",
+      "bemerkung": "Ziel: Krämer Druck GmbH, Kordelweg 9, 54470 Bernkastel-Kues (Andel), Mosel. Route ca. über A1, Passau, A3 Nürnberg/Frankfurt, dann Mosel. Schätzung ohne Routenplaner-Abfrage, Richtwert, Ergebnis kann je nach Verkehr und Routenwahl abweichen."
+     },
+     "reiseModus": "auto",
+     "flugInfo": {
+      "hinflug": {
+       "datum": "2026-11-30",
+       "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+       "flugnummern": "OS 7081 (LG 7081)",
+       "von": "VIE",
+       "ab": "09:40",
+       "nach": "LUX",
+       "an": "11:25",
+       "umsteigeort": "keiner (Direktflug)",
+       "dauer_h": 1.75
+      },
+      "rueckflug": {
+       "datum": "2026-12-05",
+       "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+       "flugnummern": "OS 7088 (LG 7088)",
+       "von": "LUX",
+       "ab": "14:25",
+       "nach": "VIE",
+       "an": "16:15",
+       "umsteigeort": "keiner (Direktflug)",
+       "dauer_h": 1.83
+      },
+      "flugdauer_h": 1.75,
+      "umstiege": 0,
+      "preise": {
+       "eco": 136,
+       "bus": 293
+      },
+      "gepaeck": {
+       "eco": 110,
+       "bus": 0
+      },
+      "quelle": "https://www.austrian.com/lhg/lu/de/o-d/cy-cy/wien-luxemburg",
+      "at": 1796040080491
+     },
+     "flugManuell": false,
+     "flugSrc": "online"
+    }
+   ],
+   "profileId": "de",
+   "auftrag": "GX000063",
+   "bemerkung": "",
+   "maschId": "m-dig",
+   "preis": "ic",
+   "ab": "2026-11-30",
+   "rueck": "2026-12-05",
+   "ueInst": "",
+   "ueTrain": "",
+   "ueInst2": "",
+   "ueTrain2": "",
+   "instTage": "4",
+   "training": false,
+   "handTage": "",
+   "trainTage": "",
+   "klasse": "Economy",
+   "carMode": "auto",
+   "regel": "mit",
+   "man": {
+    "hotel": null,
+    "car": null,
+    "spesen": null
+   },
+   "ov": {
+    "hotel": "",
+    "car": "",
+    "spesen": "",
+    "nk": "",
+    "taxi": ""
+   },
+   "nkPausch": "",
+   "res": {
+    "at": 1796040080489,
+    "key": "{\"k\":\"mx37653mdm7li\",\"ab\":\"2026-11-30\",\"i\":\"4\",\"tr\":false,\"h\":\"\",\"d\":\"\",\"t\":[\"mwqa1sita14sv:\"]}",
+    "auto": false,
+    "model": "claude-haiku-5-5",
+    "searches": 5,
+    "cur": "EUR",
+    "trip": "VIE–LUX · 30.11.2026–05.12.2026",
+    "data": {
+     "fluege": [
+      {
+       "techniker": "Johannes Strauss",
+       "von": "VIE",
+       "nach": "LUX",
+       "flugdauer_h": 1.75,
+       "umstiege": 0,
+       "preise_chf": {
+        "economy": 136,
+        "premium_economy": null,
+        "business": 293
+       },
+       "zusatzgepaeck_chf": {
+        "economy": 110,
+        "premium_economy": null,
+        "business": 0
+       },
+       "hinflug": {
+        "datum": "2026-11-30",
+        "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+        "flugnummern": "OS 7081 (LG 7081)",
+        "von": "VIE",
+        "ab": "09:40",
+        "nach": "LUX",
+        "an": "11:25",
+        "umsteigeort": "keiner (Direktflug)",
+        "dauer_h": 1.75
+       },
+       "rueckflug": {
+        "datum": "2026-12-05",
+        "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+        "flugnummern": "OS 7088 (LG 7088)",
+        "von": "LUX",
+        "ab": "14:25",
+        "nach": "VIE",
+        "an": "16:15",
+        "umsteigeort": "keiner (Direktflug)",
+        "dauer_h": 1.83
+       },
+       "quelle": "https://www.austrian.com/lhg/lu/de/o-d/cy-cy/wien-luxemburg",
+       "bemerkung": "Hinflug 30.11. (Montag) passt zur Erreichbarkeit: Abflug 09:40 nach frühestens 08:30. Rückflug LUX 14:25 landet 16:15 in VIE und liegt damit klar vor 22:00. Der Samstagsbetrieb von OS 7088 am 05.12. ist nicht bestätigt; vor der Buchung prüfen (Alternative: LUX 06:55 nach VIE 08:45, OS 7082, ebenfalls Direktflug). Preise sind Richtpreise: Economy ab 149 EUR und Business ab 320 EUR (Hin- und Rückflug) aus Vergleichsportalen mit anderen Terminen, umgerechnet mit 0,9155 CHF/EUR; Premium Economy nicht gefunden (null). Zusatzgepäck: Übergepäck 23 bis 32 kg laut Luxair-Tarifstruktur 60 EUR pro Strecke (120 EUR für Hin- und Rückflug, ca. 110 CHF); Business enthält 2 Gepäckstücke à 32 kg, daher 0 CHF. Ob die Economy-Tarifbasis ein Freigepäck enthält, ist nicht geklärt; Kosten bei kurzfristiger Buchung können am Flughafen höher liegen. Dauer ist Abflug bis Ankunft (gleiche Zeitzone, kein Umstieg)."
+      }
+     ],
+     "wechselkurs": {
+      "chf_pro_einheit": 0.9155,
+      "waehrung": "EUR"
+     },
+     "visa": [
+      {
+       "nationalitaet": "Österreich",
+       "benoetigt": "nein",
+       "art": "keine (EU-Freizügigkeit, nur gültiger Reisepass oder Personalausweis)",
+       "kosten_chf": 0,
+       "vorlauf_tage": 0,
+       "hinweis": "Österreicher benötigen für Einreise und Arbeit in Deutschland kein Visum und keine Aufenthaltserlaubnis. Nur bei Aufenthalt über 3 Monate ist eine Anmeldung beim Einwohnermeldeamt nötig, was bei einer Installation von 4 Tagen nicht zutrifft."
+      }
+     ],
+     "zusammenfassung": "Für Johannes Strauss sind Hin- und Rückflug als Direktverbindungen mit Luxair verfügbar, die Zeiten passen zur Erreichbarkeit, der Samstagsflug am 05.12. muss aber noch geprüft werden. Die Preise sind Richtpreise von Vergleichsportalen mit anderen Terminen, Premium Economy konnte ich nicht ermitteln. Österreichische Techniker brauchen für die Montage in Deutschland kein Visum, nur einen gültigen Reisepass oder Personalausweis.",
+     "quellen": [
+      {
+       "titel": "Austrian Airlines: Flug Wien - Luxemburg (Flugplan und Preise)",
+       "url": "https://www.austrian.com/lhg/lu/de/o-d/cy-cy/wien-luxemburg"
+      },
+      {
+       "titel": "Google Flüge: Günstige Flüge von Wien nach Luxemburg",
+       "url": "https://www.google.com/travel/flights/flights-from-vienna-to-luxembourg.html?gl=AT&hl=de"
+      },
+      {
+       "titel": "Luxair Tarifstruktur (Gepäck, Übergepäck)",
+       "url": "https://www.luxair.lu/sites/default/files/LG-LGIT-structure-fare_DE.pdf"
+      },
+      {
+       "titel": "finanzen.net: EUR/CHF-Kurs (Devisen-Meldung)",
+       "url": "https://finanzen.net/nachricht/devisen/konjunktur-im-fokus-eurokurs-gibt-etwas-nach-das-steckt-dahinter-16092630"
+      },
+      {
+       "titel": "Auswärtiges Amt: Visa-Bestimmungen für EU-Bürger",
+       "url": "https://www.auswaertiges-amt.de/de/service/fragenkatalog-node/606774-606774"
+      },
+      {
+       "titel": "Deutsche Botschaft Wien: EU-/EWR-Bürger und Schweizer",
+       "url": "https://wien.diplo.de/at-de/service/visastelle/2677612-2677612"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "url": "https://www.austrian.com/lhg/lu/de/o-d/cy-cy/wien-luxemburg",
+      "title": "Austrian Airlines: Flug Wien - Luxemburg (Flugplan und Preise)"
+     },
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-vienna-to-luxembourg.html?gl=AT&hl=de",
+      "title": "Google Flüge: Günstige Flüge von Wien nach Luxemburg"
+     },
+     {
+      "url": "https://www.luxair.lu/sites/default/files/LG-LGIT-structure-fare_DE.pdf",
+      "title": "Luxair Tarifstruktur (Gepäck, Übergepäck)"
+     },
+     {
+      "url": "https://finanzen.net/nachricht/devisen/konjunktur-im-fokus-eurokurs-gibt-etwas-nach-das-steckt-dahinter-16092630",
+      "title": "finanzen.net: EUR/CHF-Kurs (Devisen-Meldung)"
+     },
+     {
+      "url": "https://www.auswaertiges-amt.de/de/service/fragenkatalog-node/606774-606774",
+      "title": "Auswärtiges Amt: Visa-Bestimmungen für EU-Bürger"
+     },
+     {
+      "url": "https://wien.diplo.de/at-de/service/visastelle/2677612-2677612",
+      "title": "Deutsche Botschaft Wien: EU-/EWR-Bürger und Schweizer"
+     },
+     {
+      "url": "http://at.austrian.com/flug-wien-luxemburg.html",
+      "title": "Flüge von Wien nach Luxemburg (VIE"
+     },
+     {
+      "url": "https://www.austrian.com/lhg/at/de/o-d/cy-cy/wien-luxemburg",
+      "title": "Flug Wien - Luxemburg (VIE"
+     },
+     {
+      "url": "https://www.checkfelix.com/fl%C3%BCge/Wien-VIE/Luxemburg-Findel-LUX",
+      "title": "€ 48+ Flüge von Wien nach Luxemburg"
+     },
+     {
+      "url": "https://www.flightconnections.com/flights-from-vie-to-lux",
+      "title": "Flights from Vienna to Luxembourg City: VIE to LUX Flights + Flight Schedule"
+     }
+    ]
+   },
+   "ofEdit": {},
+   "useApi": false,
+   "ovSrc": {},
+   "flugLog": [
+    {
+     "at": 1796040080494,
+     "techId": "mwqa1sita14sv",
+     "tech": "Johannes Strauss",
+     "klasse": "Economy",
+     "hinflug": {
+      "datum": "2026-11-30",
+      "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+      "flugnummern": "OS 7081 (LG 7081)",
+      "von": "VIE",
+      "ab": "09:40",
+      "nach": "LUX",
+      "an": "11:25",
+      "umsteigeort": "keiner (Direktflug)",
+      "dauer_h": 1.75
+     },
+     "rueckflug": {
+      "datum": "2026-12-05",
+      "airline": "Austrian Airlines (Codeshare), durchgeführt von Luxair (LG)",
+      "flugnummern": "OS 7088 (LG 7088)",
+      "von": "LUX",
+      "ab": "14:25",
+      "nach": "VIE",
+      "an": "16:15",
+      "umsteigeort": "keiner (Direktflug)",
+      "dauer_h": 1.83
+     },
+     "preis": 136,
+     "gepaeck": 110,
+     "preise": {
+      "eco": 136,
+      "bus": 293
+     },
+     "quelle": "https://www.austrian.com/lhg/lu/de/o-d/cy-cy/wien-luxemburg",
+     "auto": true
+    }
+   ],
+   "createdAt": 1796040308495,
+   "updatedAt": 1796040308495,
+   "total": 11567.177341999999,
+   "ofTotal": 12665.1,
+   "ofCur": "EUR",
+   "ofEdited": false,
+   "ziel": "Deutschland"
   }
  ],
  "aufgaben": [
@@ -4275,7 +4561,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796040080493,
+ "updatedAt": 1796040308495,
  "reiseCache": {
   "flug": [],
   "transfer": [],
