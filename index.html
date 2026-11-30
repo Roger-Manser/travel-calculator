@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v6.5 – Globaler Reise-Cache (Flugstrecken, Transfers, Direktfahrten) -->
+<!-- Gallus Travel Calculator v6.7 – Heimreise übers Wochenende pro Techniker -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="6.5">
+<meta name="app-version" content="6.7">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -433,8 +433,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '6.5';
+const APP_VERSION = '6.7';
 const VERSION_HISTORY = [
+  { v: '6.7', d: '2026-11-27', t: '13:28', items: [
+    'Heimreise übers Wochenende: pro Techniker aktivierbar (Reisemodus-Box im Einsatz)',
+    'Zeigt zusätzliche Reisezeit und -kosten für Wochenend-Heimreise in der Detailkalkulation',
+    'Nicht sichtbar in der Kundensicht / im Richtpreis',
+  ] },
+  { v: '6.6', d: '2026-11-27', t: '13:09', items: [
+    'Versionshistorie zeigt neu auch die Uhrzeit der Versionsfreigabe',
+  ] },
   { v: '6.5', d: '2026-11-27', items: [
     'Globaler Reise-Cache: Flugstrecken (Klasse/Preis), Transfers (Flughafen zu Kunde) und Direktfahrten (Wohnort zu Kunde) werden technikerübergreifend gespeichert',
     'Reise-Cache in Einstellungen einsehbar und editierbar (Preis ändern, Eintrag löschen)',
@@ -1360,7 +1368,9 @@ function renderTechPick() {
       + `<span style="margin-left:auto">Reise: `
       + `<label style="margin:0 4px"><input type="radio" name="rm_${esc(t.id)}" data-trm="${esc(t.id)}" value="flug" ${!isModeAuto ? 'checked' : ''}> ✈ Flug</label>`
       + `<label style="margin:0 4px"><input type="radio" name="rm_${esc(t.id)}" data-trm="${esc(t.id)}" value="auto" ${isModeAuto ? 'checked' : ''}${!az_pick ? ' disabled title="Erst Auto-Distanz ermitteln"' : ''}> \u{1F697} Auto</label>`
-      + `</span></div>`;
+      + `</span>`
+      + `<span style="margin-left:12px;border-left:1px solid var(--line);padding-left:12px"><label style="margin:0;gap:5px" title="Zeigt zusätzliche Reisekosten + Zeit für Wochenend-Heimreise in der Detailkalkulation (nicht in Kundensicht)"><input type="checkbox" data-twe="${esc(t.id)}" ${sel.heimreiseWE ? 'checked' : ''}> \u{1F3E0} Heimreise WE</label>${sel.heimreiseWE ? ' <span class="muted" style="font-size:10pt">· nur Detailkalkulation</span>' : ''}</span>`
+      + `</div>`;
     return `<div class="trow on">
       <b>${esc(t.name)}</b>
       <span class="muted">${esc(info(t))}${req && !fits ? ` · <span class="warnTxt">nicht ${esc(req)}</span>` : ''}${techFitsMasch(t) === false ? ` · <span class="warnTxt">nicht ${esc(mName)}</span>` : ''}</span>
@@ -1395,6 +1405,9 @@ function onForm(ev) {
     const x = E.techs.find(x => x.id === t.dataset.tf); if (x) { x.flug = t.value; x.flugManuell = t.value.trim() !== ''; delete x.flugSrc; }
   } else if (t.dataset.trm !== undefined) {
     const x = E.techs.find(x => x.id === t.dataset.trm); if (x) { x.reiseModus = t.value; renderTechPick(); render(); }
+    return;
+  } else if (t.dataset.twe !== undefined) {
+    const x = E.techs.find(x => x.id === t.dataset.twe); if (x) { x.heimreiseWE = t.checked; renderTechPick(); render(); }
     return;
   } else {
     readForm();
@@ -1737,6 +1750,30 @@ function calcCore() {
     add(g, 'Spesen', x.fracS, 'Spesen', spD, 'Tage', s, sCur, spD * s * sFx, [E.regel === 'mit' ? 'inkl. An- und Abreisetag' : 'ohne An- und Abreisetag', sNote].filter(Boolean).join(' · '));
     if (nkOn) add(g, 'Nebenkosten', fr, 'Nebenkosten', days, 'Reisetage', nk, cur, days * nk * fx, '');
     if (!isTechAuto && !car) add(g, 'Transport vor Ort', home, 'Taxi Flughafen ↔ Kunde', 2, 'Fahrten', taxi, cur, 2 * taxi * fx, src('taxi'));
+    // --- Heimreise übers Wochenende (nur Detailkalkulation, nicht Kundensicht) ---
+    if (sel.heimreiseWE && S.ok) {
+      const st = stdSatz(), pc = (num(R.reiseProz) || 0) / 100;
+      if (isTechAuto && az2) {
+        // Auto: km-Entschädigung für Heimreise WE (hin + zurück = 4× einfache Strecke)
+        const kpEUR = num(R.kmFahrzeugEUR), efx2 = num(R.fx.EUR), weKm = 4 * az2.km;
+        const weZeitH = 4 * az2.fahrzeitH;
+        if (kpEUR > 0) add(g, 'Heimreise Wochenende', home, `Heimreise WE Auto: ${t.wohnort || 'Wohnort'} hin+zurück`, weKm, 'km', kpEUR, 'EUR', efx2 > 0 ? weKm * kpEUR * efx2 : 0, `4 × ${fmt0(az2.km)} km · ${fmtH(az2.fahrzeitH)} je Fahrt · Reisezeit ${fmtH(weZeitH)}`);
+        if (weZeitH > 0 && pc > 0 && isFinite(st)) add(g, 'Heimreise Wochenende', home, 'Reisezeit Heimreise WE', weZeitH, 'h', st * pc, stCur, weZeitH * st * pc * stFx, `4 × ${fmtH(az2.fahrzeitH)} × ${fmt0(pc * 100)} %`);
+      } else if (!isTechAuto) {
+        // Flug: 1 zusätzliches Retourticket + Reisezeit
+        const TT2 = (() => { try { return travelTimes(t, selC, k, car); } catch(_) { return null; } })();
+        const weZeitH = TT2 && TT2.ok ? TT2.hin + TT2.rueck : 2 * (num(R.reiseStdTag) || 0);
+        if (isFinite(fl) && fl > 0) add(g, 'Heimreise Wochenende', home, `Flug Heimreise WE ${apLabel(t.flughafen)} – ${destL} · ${KL[C.cls]}`, 1, 'retour', fl, 'CHF', fl, 'zusätzliches Retourticket für Wochenend-Heimreise');
+        if (weZeitH > 0 && pc > 0 && isFinite(st)) add(g, 'Heimreise Wochenende', home, 'Reisezeit Heimreise WE', weZeitH, 'h', st * pc, stCur, weZeitH * st * pc * stFx, `Hin+Rück ${fmtH(weZeitH)} × ${fmt0(pc * 100)} %`);
+        // Parkieren: extra Tage (Fr–Mo = 3 Tage) wenn Auto am Flughafen
+        if (t.anreiseModus !== 'oev' && t.anreiseModus !== 'taxi') {
+          const pk = num(t.parkenTagChf);
+          if (isFinite(pk) && pk > 0) add(g, 'Heimreise Wochenende', fr, 'Parkieren WE (zusätzlich 3 Nächte)', 3, 'Tage', pk, 'CHF', 3 * pk, 'Fr–Mo · nur wenn Flughafen-Parkplatz belegt bleibt');
+        }
+        // Transfer Flughafen↔Kunde falls Taxi-Modus (kein Mietwagen)
+        if (!car) add(g, 'Heimreise Wochenende', home, 'Taxi Flughafen ↔ Kunde (WE-Heimreise)', 2, 'Fahrten', taxi, cur, 2 * taxi * fx, 'Freitag Abreise + Montag Anreise');
+      }
+    }
     if (sel.flugInfo && S.ok) {
       const hd = sel.flugInfo.hinflug && String(sel.flugInfo.hinflug.datum || '').slice(0, 10), rd = sel.flugInfo.rueckflug && String(sel.flugInfo.rueckflug.datum || '').slice(0, 10);
       if (hd && hd !== isoOf(x.arr)) warn(`${t.name}: gewählter Hinflug am ${fmtDate(hd)} passt nicht zum Anreisetag ${dShort(x.arr)} – bitte «Neu recherchieren».`);
@@ -1897,7 +1934,7 @@ function planHtml(r) {
     return `<div class="trow" style="display:block"><b>${esc(t.name)}</b>${l0 ? `<div class="muted">${l0}</div>` : ''}<div class="muted">${l1}</div><div class="muted">${lw}</div>${lf}<div class="muted">${l2}</div><div class="muted">${l3}</div></div>`;
   }).join('');
 }
-const CATS = ['Arbeitszeit', 'Überstunden', 'Reisezeit', 'Flug', 'Zusatzgepäck', 'Anreise Flughafen', 'Visum', 'Hotel', 'Transport vor Ort', 'Spesen', 'Nebenkosten'];
+const CATS = ['Arbeitszeit', 'Überstunden', 'Reisezeit', 'Flug', 'Zusatzgepäck', 'Anreise Flughafen', 'Visum', 'Hotel', 'Transport vor Ort', 'Spesen', 'Nebenkosten', 'Heimreise Wochenende'];
 /* ---------- Richtpreis (Kundenansicht) ---------- */
 const OF_POS = [
   ['travel', '0010', 'GL.D005000/00', { de: 'Reisezeit', en: 'Travel Time' }, 'h'],
@@ -3359,7 +3396,7 @@ function showTab(name) {
   if (name === 'list') renderList();
   window.scrollTo(0, 0);
 }
-function vhHtml() { return VERSION_HISTORY.map(h => `<h3>v${esc(h.v)} <span class="muted">${fmtDate(h.d)}${h.v === APP_VERSION ? ' · aktuell' : ''}</span></h3><ul>${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join(''); }
+function vhHtml() { return VERSION_HISTORY.map(h => `<h3>v${esc(h.v)} <span class="muted">${fmtDate(h.d)}${h.t ? ' ' + esc(h.t) : ''}${h.v === APP_VERSION ? ' · aktuell' : ''}</span></h3><ul>${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join(''); }
 function checkVersion() {
   const c = [...document.childNodes].find(n => n.nodeType === 8);
   const vc = c && (c.nodeValue.match(/v(\d+(?:\.\d+)+)/) || [])[1];
