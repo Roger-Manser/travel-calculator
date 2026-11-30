@@ -3690,7 +3690,7 @@
   },
   {
    "id": "mx30yf6uj0ujb",
-   "name": "",
+   "name": "Smurfit Westrock Consumer Packaging",
    "adresse": "",
    "land": "",
    "ort": "",
@@ -3699,7 +3699,7 @@
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796028440011
+   "updatedAt": 1796028508816
   }
  ],
  "apiLog": [
@@ -4067,5 +4067,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796028440011
+ "updatedAt": 1796028508816
 }
