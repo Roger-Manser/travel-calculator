@@ -3718,6 +3718,19 @@
    "distanzKm": "",
    "fahrzeitMin": "",
    "updatedAt": 1796028922412
+  },
+  {
+   "id": "mx37653mdm7li",
+   "name": "Neuer Kunde",
+   "adresse": "",
+   "land": "",
+   "ort": "",
+   "profileId": "",
+   "flughafen": "",
+   "flughafenName": "",
+   "distanzKm": "",
+   "fahrzeitMin": "",
+   "updatedAt": 1796038869586
   }
  ],
  "apiLog": [
@@ -4148,7 +4161,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796034431776,
+ "updatedAt": 1796038869586,
  "reiseCache": {
   "flug": [],
   "transfer": [],
