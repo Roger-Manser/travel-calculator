@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-11-23",
   "verantwortlich": "",
-  "updatedAt": 1796031383071,
+  "updatedAt": 1796031756327,
   "profiles": [
    {
     "id": "ch",
@@ -239,7 +239,7 @@
    "EUR": 0.9157,
    "USD": 0.8357,
    "MXN": 0.0428,
-   "GBP": ""
+   "GBP": 1.0966
   },
   "classes": [
    {
@@ -4135,5 +4135,5 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796031383071
+ "updatedAt": 1796031756327
 }
