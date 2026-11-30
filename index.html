@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v6.7 – Heimreise übers Wochenende pro Techniker -->
+<!-- Gallus Travel Calculator v6.8 – Modell-Dropdown in Einstellungen -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="6.7">
+<meta name="app-version" content="6.8">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -374,7 +374,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <p class="muted" style="margin-top:0">Für die Kunden-Auswertung und die Online-Recherche. Der Key bleibt nur in diesem Browser gespeichert und wird nicht synchronisiert.</p>
     <div class="grid">
       <label>API-Key<span class="secwrap"><input type="text" class="secret" data-cfg="ai.key" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other"><button type="button" class="btn sec sm" data-eye title="Anzeigen / verbergen">👁</button></span></label>
-      <label>Modell<input data-cfg="ai.model"></label>
+      <label>Modell<select data-cfg="ai.model">
+        <optgroup label="Aktuell (5.5)">
+          <option value="claude-haiku-5-5">Haiku 5.5 – günstig (~$0.10/$0.50/MTok)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 – Standard (~$2/$10/MTok)</option>
+          <option value="claude-opus-5-5">Opus 5.5 – leistungsstark (~$4/$20/MTok)</option>
+        </optgroup>
+        <optgroup label="Legacy (4.x)">
+          <option value="claude-haiku-4-5">Haiku 4.5</option>
+          <option value="claude-sonnet-4-6">Sonnet 4.6</option>
+        </optgroup>
+      </select></label>
       <label>Max. Websuchen<input data-cfg="ai.maxSearches" inputmode="numeric"></label>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn sec" id="btnTestApi">API testen</button><span class="muted" id="aiStatus"></span></div>
@@ -433,8 +443,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '6.7';
+const APP_VERSION = '6.8';
 const VERSION_HISTORY = [
+  { v: '6.8', d: '2026-11-30', t: '06:31', items: [
+    'Modell-Auswahl in Einstellungen: Dropdown statt Textfeld (Haiku 5.5, Sonnet 5.5, Opus 5.5, Legacy)',
+  ] },
   { v: '6.7', d: '2026-11-27', t: '13:28', items: [
     'Heimreise übers Wochenende: pro Techniker aktivierbar (Reisemodus-Box im Einsatz)',
     'Zeigt zusätzliche Reisezeit und -kosten für Wochenend-Heimreise in der Detailkalkulation',
