@@ -4135,12 +4135,20 @@
    "tout": 12178,
    "srch": 5,
    "updatedAt": 1796031383067
+  },
+  {
+   "id": "api-mx34j0v4qdl09",
+   "typ": "stand",
+   "at": 1796034431776,
+   "usd": 19.46,
+   "text": "",
+   "updatedAt": 1796034431776
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796033111168,
+ "updatedAt": 1796034431776,
  "reiseCache": {
   "flug": [],
   "transfer": [],
