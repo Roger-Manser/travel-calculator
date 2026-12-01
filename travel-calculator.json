@@ -3615,9 +3615,9 @@
     }
    ],
    "createdAt": 1796040308495,
-   "updatedAt": 1796040308495,
-   "total": 11567.177341999999,
-   "ofTotal": 12665.1,
+   "updatedAt": 1796101988412,
+   "total": 11274.6654,
+   "ofTotal": 12366,
    "ofCur": "EUR",
    "ofEdited": false,
    "ziel": "Deutschland"
@@ -4569,7 +4569,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796101946924,
+ "updatedAt": 1796101988412,
  "reiseCache": {
   "flug": [],
   "transfer": [],
