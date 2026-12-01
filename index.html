@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.1 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v8.2 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.1">
+<meta name="app-version" content="8.2">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <!-- ============ Stammdaten ============ -->
 <section class="tab" data-tab="stamm" hidden>
-  <div id="stammCloseBar" hidden><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
+  <div id="stammCloseBar" style="display:none"><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
   <div class="card"><h2>Kunden</h2>
     <p class="muted" style="margin-top:0">Adresse erfassen und «Adresse auswerten» klicken: Claude ermittelt per API Land, Ort, den nächsten geeigneten Flughafen, die Distanz und die Fahrzeit. Alle Werte bleiben änderbar.</p>
     <div class="row" style="margin-bottom:10px"><input id="kSearch" placeholder="Kunden suchen …" style="max-width:340px"><button class="btn sec" id="btnAddKunde">+ Kunde</button></div>
@@ -446,9 +446,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.1';
+const APP_VERSION = '8.2';
 const VERSION_HISTORY = [
-  { v: '8.1', d: '2026-12-01', t: '10:30', items: [
+  { v: '8.2', d: '2026-12-01', t: '10:45', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -2430,7 +2430,7 @@ function sonderHtml(k) {
 }
 function updateStammCloseBar() {
   const bar = $('stammCloseBar');
-  if (bar) bar.hidden = OPEN_K.size === 0 && OPEN_T.size === 0;
+  if (bar) bar.style.display = (OPEN_K.size === 0 && OPEN_T.size === 0) ? 'none' : 'flex';
 }
 function renderKunden() {
   const q = $('kSearch').value.trim().toLowerCase();
