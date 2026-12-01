@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796105910661,
+  "updatedAt": 1796108962373,
   "profiles": [
    {
     "id": "ch",
@@ -41,14 +41,34 @@
     "id": "de",
     "name": "Deutschland",
     "cur": "EUR",
-    "hotel": "",
-    "car": "",
+    "hotel": 100,
+    "car": 50,
     "spesen": 40,
     "nk": 10,
     "taxi": "",
     "erfV2": true,
-    "vsrc": {},
-    "merged": true
+    "vsrc": {
+     "hotel": {
+      "src": "api",
+      "at": 1796108962373
+     },
+     "car": {
+      "src": "api",
+      "at": 1796108962373
+     },
+     "km": {
+      "src": "api",
+      "at": 1796108962373
+     }
+    },
+    "merged": true,
+    "km": 0.121,
+    "apiStand": {
+     "at": 1796108962373,
+     "src": "api"
+    },
+    "apiBemerkung": "Stand 25.11.2026 (ADAC: Super E10 1,866 EUR/l). Km-Kosten: Benzin 6,5 l/100 km; Diesel (5,5 l) ca. 0,115 EUR/km. Hotel: 3-Sterne-Mittelklasse, Einzelzimmer, ohne Frühstück, Richtwert; Firmen-Obergrenzen liegen oft tiefer (ca. 60 EUR). Mietwagen: Kompaktklasse, Wochentarif bei 1-3 Wochen, inkl. Basisversicherung; Km-Gebühr mit 0 angenommen. Taxi: keine belastbare aktuelle Quelle gefunden, daher null.",
+    "landesWaehrung": "EUR"
    },
    {
     "id": "us",
@@ -3285,12 +3305,23 @@
    "tout": 8657,
    "srch": 5,
    "updatedAt": 1796105950805
+  },
+  {
+   "id": "api-mx4cwh1etfahe",
+   "typ": "use",
+   "at": 1796108962370,
+   "usd": 0.1475,
+   "text": "Länderprofil Deutschland",
+   "tin": 38260,
+   "tout": 4102,
+   "srch": 3,
+   "updatedAt": 1796108962370
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796108903497,
+ "updatedAt": 1796108962373,
  "reiseCache": {
   "flug": [],
   "transfer": [],
