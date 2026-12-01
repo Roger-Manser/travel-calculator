@@ -3690,8 +3690,201 @@
  },
  "updatedAt": 1796131251751,
  "reiseCache": {
-  "flug": [],
-  "transfer": [],
-  "autoZiel": []
+  "flug": [
+   {
+    "key": "VIE>CPH",
+    "ap1": "VIE",
+    "ap2": "CPH",
+    "klasse": "eco",
+    "chf": 279,
+    "src": "migration",
+    "at": 1795263909092
+   },
+   {
+    "key": "ZRH>CPH",
+    "ap1": "ZRH",
+    "ap2": "CPH",
+    "klasse": "eco",
+    "chf": 243,
+    "src": "migration",
+    "at": 1795263909092
+   },
+   {
+    "key": "ZRH>FRU",
+    "ap1": "ZRH",
+    "ap2": "FRU",
+    "klasse": "eco",
+    "chf": 330,
+    "src": "migration",
+    "at": 1795439597937
+   },
+   {
+    "key": "FRA>ALC",
+    "ap1": "FRA",
+    "ap2": "ALC",
+    "klasse": "eco",
+    "chf": 166,
+    "src": "migration",
+    "at": 1795530122292
+   },
+   {
+    "key": "VIE>FRA",
+    "ap1": "VIE",
+    "ap2": "FRA",
+    "klasse": "eco",
+    "chf": 124,
+    "src": "migration",
+    "at": 1795776921609
+   },
+   {
+    "key": "VIE>LUX",
+    "ap1": "VIE",
+    "ap2": "LUX",
+    "klasse": "eco",
+    "chf": 136,
+    "src": "migration",
+    "at": 1796040080491
+   },
+   {
+    "key": "VIE>LUX",
+    "ap1": "VIE",
+    "ap2": "LUX",
+    "klasse": "bus",
+    "chf": 293,
+    "src": "migration",
+    "at": 1796040080491
+   },
+   {
+    "key": "VIE>FRU",
+    "ap1": "VIE",
+    "ap2": "FRU",
+    "klasse": "eco",
+    "chf": 564,
+    "src": "migration",
+    "at": 1796109986933
+   }
+  ],
+  "transfer": [
+   {
+    "key": "CPH>mwq9xjw2ztyya",
+    "ap": "CPH",
+    "kid": "mwq9xjw2ztyya",
+    "kName": "Nordvalls Etikett AB",
+    "km": 95,
+    "fahrzeitH": 1.25,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1795257590075
+   },
+   {
+    "key": "MEX>mwt0mu19wpm2l",
+    "ap": "MEX",
+    "kid": "mwt0mu19wpm2l",
+    "kName": "Etiquetas CCL, S.A. De C.V.",
+    "km": 14,
+    "fahrzeitH": 0.6666666666666666,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1795423303785
+   },
+   {
+    "key": "FRU>mwt96tjpoc7cu",
+    "ap": "FRU",
+    "kid": "mwt96tjpoc7cu",
+    "kName": "LLC Goznak",
+    "km": 28,
+    "fahrzeitH": 0.6666666666666666,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1795437686707
+   },
+   {
+    "key": "ALC>mwus1znv0ems2",
+    "ap": "ALC",
+    "kid": "mwus1znv0ems2",
+    "kName": "Continuos Levante (Conlesa)",
+    "km": 14,
+    "fahrzeitH": 0.3,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1795529804720
+   },
+   {
+    "key": "FRA>mwyupvijqock2",
+    "ap": "FRA",
+    "kid": "mwyupvijqock2",
+    "kName": "CCL Faubel GmbH",
+    "km": 185,
+    "fahrzeitH": 1.9166666666666667,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1795776698613
+   },
+   {
+    "key": "LUX>mx37653mdm7li",
+    "ap": "LUX",
+    "kid": "mx37653mdm7li",
+    "kName": "Kraemer Druck GmbH",
+    "km": 80,
+    "fahrzeitH": 1,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1796038938918
+   },
+   {
+    "key": "KHI>mx4awczcyk1e2",
+    "ap": "KHI",
+    "kid": "mx4awczcyk1e2",
+    "kName": "PCCL Labels Pakistan (Pvt.) Limited",
+    "km": 22,
+    "fahrzeitH": 0.5833333333333334,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1796105787059
+   },
+   {
+    "key": "FRU>mx4de23bks0b3",
+    "ap": "FRU",
+    "kid": "mx4de23bks0b3",
+    "kName": "Triada Print Flex",
+    "km": 27,
+    "fahrzeitH": 0.6666666666666666,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1796109849540
+   }
+  ],
+  "autoZiel": [
+   {
+    "key": "mwqa1sita14sv>mwyupvijqock2",
+    "tid": "mwqa1sita14sv",
+    "kid": "mwyupvijqock2",
+    "tName": "Johannes Strauss",
+    "kName": "CCL Faubel GmbH",
+    "km": 790,
+    "fahrzeitH": 7.6,
+    "src": "migration",
+    "at": 1795781187802
+   },
+   {
+    "key": "mwqa1sita14sv>mx37653mdm7li",
+    "tid": "mwqa1sita14sv",
+    "kid": "mx37653mdm7li",
+    "tName": "Johannes Strauss",
+    "kName": "Kraemer Druck GmbH",
+    "km": 905,
+    "fahrzeitH": 9,
+    "src": "migration",
+    "at": 1796039054551
+   }
+  ]
  }
 }
