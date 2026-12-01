@@ -2711,13 +2711,13 @@
    "name": "Triada Print Flex",
    "adresse": "28a Gogolya Street",
    "land": "",
-   "ort": "",
+   "ort": "720021",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796109802855
+   "updatedAt": 1796109813802
   }
  ],
  "apiLog": [
@@ -3345,7 +3345,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109802855,
+ "updatedAt": 1796109813802,
  "reiseCache": {
   "flug": [],
   "transfer": [],
