@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v9.3 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.4 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="9.3">
+<meta name="app-version" content="9.4">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,10 +446,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '9.3';
+const APP_VERSION = '9.4';
 const VERSION_HISTORY = [
-  { v: '9.3', d: '2026-12-01', t: '11:18', items: [
-    'Temporäre API-Preistest-Karte entfernt (Verifikation abgeschlossen: App-Schätzung stimmt exakt mit Anthropic Console überein)',
+  { v: '9.4', d: '2026-12-01', t: '13:50', items: [
+    'Bugfix: Reise-Cache Flugstrecken – ap2 (Ziel-Flughafen) wird jetzt direkt aus dem Flug-Objekt (x.nach / hinflug.nach) gelesen statt fälschlicherweise aus LAST.k.flughafen; Flugstrecken werden nun korrekt gespeichert',
   ] },
   { v: '8.0', d: '2026-12-01', t: '10:00', items: [
     'Bugfix: API-Kostenabschätzung korrigiert – Standardpreise auf Claude Haiku 5.5 gesetzt (Input 0.10, Output 0.50 pro Mio. Tokens statt fälschlicherweise Sonnet 5.5 mit 2/10)',
@@ -3410,12 +3410,12 @@ function applyResearch(isAuto) {
         s.flugManuell = false; s.flug = ''; s.flugSrc = 'online';
         // Globaler Cache: Flugpreis speichern
         { const ap1 = String(x.tech.flughafen || '').toUpperCase();
-          const ap2 = String(LAST && LAST.k && LAST.k.flughafen || '').toUpperCase();
-          if (ap1 && ap2) {
-            const C2 = techCls(s, x.tech);
-            if (isFinite(x.P.pr.eco)) rcSaveFlug(ap1, ap2, 'eco', num(x.P.pr.eco), 'api');
-            if (isFinite(x.P.pr.pe))  rcSaveFlug(ap1, ap2, 'pe',  num(x.P.pr.pe),  'api');
-            if (isFinite(x.P.pr.bus)) rcSaveFlug(ap1, ap2, 'bus', num(x.P.pr.bus), 'api');
+          // ap2: aus Flug-Objekt (nach / hinflug.nach), Fallback Kunde
+          const ap2raw = String(fl.nach || (fl.hinflug && fl.hinflug.nach) || (LAST && LAST.k && LAST.k.flughafen) || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+          if (ap1 && ap2raw) {
+            if (isFinite(x.P.pr.eco)) rcSaveFlug(ap1, ap2raw, 'eco', num(x.P.pr.eco), 'api');
+            if (isFinite(x.P.pr.pe))  rcSaveFlug(ap1, ap2raw, 'pe',  num(x.P.pr.pe),  'api');
+            if (isFinite(x.P.pr.bus)) rcSaveFlug(ap1, ap2raw, 'bus', num(x.P.pr.bus), 'api');
           } }
         { const pr = LAST && LAST.p ? DATA.rates.profiles.find(z => z.id === LAST.p.id) : null, ap = AP[String(x.tech.flughafen || '').toUpperCase()];
           if (pr && ap && ap.cc === 'CH') { // Erfahrungswerte gelten ab Schweiz
