@@ -2705,6 +2705,19 @@
     "at": 1796105787059,
     "src": "api"
    }
+  },
+  {
+   "id": "mx4de23bks0b3",
+   "name": "Triada Print Flex",
+   "adresse": "",
+   "land": "",
+   "ort": "",
+   "profileId": "",
+   "flughafen": "",
+   "flughafenName": "",
+   "distanzKm": "",
+   "fahrzeitMin": "",
+   "updatedAt": 1796109784441
   }
  ],
  "apiLog": [
@@ -3332,7 +3345,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109005351,
+ "updatedAt": 1796109784441,
  "reiseCache": {
   "flug": [],
   "transfer": [],
