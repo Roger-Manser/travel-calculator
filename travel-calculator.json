@@ -2393,14 +2393,27 @@
    "id": "mx4awczcyk1e2",
    "name": "PCCL Labels Pakistan (Pvt.) Limited",
    "adresse": "Plot No 254, Dehdih",
-   "land": "PK",
-   "ort": "75190 Karachi-Korangi Creek",
+   "land": "Pakistan",
+   "ort": "Karachi (Dehdih, Ebrahim Hyderi, Korangi Creek)",
    "profileId": "",
-   "flughafen": "",
-   "flughafenName": "",
-   "distanzKm": "",
-   "fahrzeitMin": "",
-   "updatedAt": 1796105627458
+   "flughafen": "KHI",
+   "flughafenName": "Jinnah International Airport Karachi",
+   "distanzKm": 22,
+   "fahrzeitMin": 35,
+   "updatedAt": 1796105787059,
+   "waehrung": "PKR",
+   "alternativen": [
+    {
+     "iata": "HDD",
+     "name": "Hyderabad Airport",
+     "distanz_km": 170
+    }
+   ],
+   "bemerkung": "Distanz und Fahrzeit sind Schätzungen: Flughafen–Korangi rund 15 km (18 min), Korangi–Ebrahim Hyderi rund 7 km; Verkehr in Karachi kann die Fahrzeit stark verlängern. Die Firma tritt auch als CCL Labels Pakistan auf. Hyderabad-Distanz ist ebenfalls geschätzt (KHI–Hyderabad rund 153 km plus Anfahrt). Keine direkte Strecke zur Adresse verifiziert, Sicherheitsvorgaben und Visum prüfen.",
+   "calcStand": {
+    "at": 1796105787059,
+    "src": "api"
+   }
   }
  ],
  "apiLog": [
@@ -2968,12 +2981,23 @@
    "usd": 18.96,
    "text": "",
    "updatedAt": 1796104970286
+  },
+  {
+   "id": "api-mx4b0ey7m3tpq",
+   "typ": "use",
+   "at": 1796105787055,
+   "usd": 0.1479,
+   "text": "Kunde PCCL Labels Pakistan (Pvt.) Limited",
+   "tin": 45484,
+   "tout": 2690,
+   "srch": 3,
+   "updatedAt": 1796105787055
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105627458,
+ "updatedAt": 1796105787059,
  "reiseCache": {
   "flug": [],
   "transfer": [],
