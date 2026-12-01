@@ -2711,13 +2711,13 @@
    "name": "Triada Print Flex",
    "adresse": "28a Gogolya Street",
    "land": "",
-   "ort": "720021",
+   "ort": "720021 Bishkek",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796109813802
+   "updatedAt": 1796109823251
   }
  ],
  "apiLog": [
@@ -3345,7 +3345,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109813802,
+ "updatedAt": 1796109823251,
  "reiseCache": {
   "flug": [],
   "transfer": [],
