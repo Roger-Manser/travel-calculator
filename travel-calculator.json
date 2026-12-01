@@ -3316,12 +3316,23 @@
    "tout": 4102,
    "srch": 3,
    "updatedAt": 1796108962370
+  },
+  {
+   "id": "api-mx4cxe77e7yxc",
+   "typ": "use",
+   "at": 1796109005347,
+   "usd": 0.3226,
+   "text": "Flüge Unterstützung HDD",
+   "tin": 88366,
+   "tout": 9588,
+   "srch": 5,
+   "updatedAt": 1796109005347
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796108962373,
+ "updatedAt": 1796109005351,
  "reiseCache": {
   "flug": [],
   "transfer": [],
