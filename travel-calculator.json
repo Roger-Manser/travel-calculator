@@ -2711,13 +2711,31 @@
    "name": "Triada Print Flex",
    "adresse": "28a Gogolya Street",
    "land": "Kirgisistan",
-   "ort": "720021 Bishkek",
+   "ort": "Bischkek",
    "profileId": "",
-   "flughafen": "",
-   "flughafenName": "",
-   "distanzKm": "",
-   "fahrzeitMin": "",
-   "updatedAt": 1796109832085
+   "flughafen": "FRU",
+   "flughafenName": "Manas International Airport",
+   "distanzKm": 27,
+   "fahrzeitMin": 40,
+   "updatedAt": 1796109849540,
+   "waehrung": "KGS",
+   "alternativen": [
+    {
+     "iata": "ALA",
+     "name": "Almaty International Airport",
+     "distanz_km": 230
+    },
+    {
+     "iata": "OSS",
+     "name": "Osh Airport",
+     "distanz_km": 600
+    }
+   ],
+   "bemerkung": "Adresse Gogolya 28a, Swerdlowsker Bezirk, Bischkek. Distanz und Fahrzeit sind Richtwerte aus Angaben zum Stadtzentrum, nicht exakt für die Adresse gemessen. Almaty ist als Ausweichflughafen über die Grenze erreichbar, Osch hat nur eingeschränkte internationale Verbindungen (nicht verifiziert). Vor der Reise Visum- und Einreisebestimmungen prüfen.",
+   "calcStand": {
+    "at": 1796109849540,
+    "src": "api"
+   }
   }
  ],
  "apiLog": [
@@ -3340,12 +3358,23 @@
    "tout": 9588,
    "srch": 5,
    "updatedAt": 1796109005347
+  },
+  {
+   "id": "api-mx4dfhkv7hsn6",
+   "typ": "use",
+   "at": 1796109849535,
+   "usd": 0.1395,
+   "text": "Kunde Triada Print Flex",
+   "tin": 41570,
+   "tout": 2637,
+   "srch": 3,
+   "updatedAt": 1796109849535
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109832085,
+ "updatedAt": 1796109849540,
  "reiseCache": {
   "flug": [],
   "transfer": [],
