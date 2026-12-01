@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796109858191,
+  "updatedAt": 1796109942604,
   "profiles": [
    {
     "id": "ch",
@@ -101,11 +101,28 @@
     "cur": "EUR",
     "erfV2": true,
     "merged": true,
-    "hotel": "",
+    "hotel": 55,
     "car": "",
     "spesen": 0,
     "nk": 0,
-    "taxi": ""
+    "taxi": "",
+    "vsrc": {
+     "hotel": {
+      "src": "api",
+      "at": 1796109942604
+     },
+     "km": {
+      "src": "api",
+      "at": 1796109942604
+     }
+    },
+    "km": 0.06,
+    "apiStand": {
+     "at": 1796109942604,
+     "src": "api"
+    },
+    "apiBemerkung": "Hotel: Richtwert aus Bischkek-Angeboten (ca. 60 USD), nicht Hauptstadt-Spitzenpreis; Mietwagen- und Taxipreise nicht verifiziert, daher null. Km-Kosten: AI-92 Bischkek 86,9 KGS/l, 6,5 l/100 km, ohne km-Gebühren; Kurs ca. 95,7 KGS/EUR (Schwankung 95-101). Industrieregionen wie Osch oder Tokmok nicht separat geprüft.",
+    "landesWaehrung": "KGS"
    }
   ],
   "fx": {
@@ -3381,12 +3398,23 @@
    "tout": 2637,
    "srch": 3,
    "updatedAt": 1796109849535
+  },
+  {
+   "id": "api-mx4dhhe1oazz3",
+   "typ": "use",
+   "at": 1796109942601,
+   "usd": 0.1276,
+   "text": "Länderprofil Kirgisistan",
+   "tin": 31003,
+   "tout": 3558,
+   "srch": 3,
+   "updatedAt": 1796109942601
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109901419,
+ "updatedAt": 1796109942604,
  "reiseCache": {
   "flug": [],
   "transfer": [],
