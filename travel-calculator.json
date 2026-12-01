@@ -3409,12 +3409,23 @@
    "tout": 3558,
    "srch": 3,
    "updatedAt": 1796109942601
+  },
+  {
+   "id": "api-mx4difleyedn1",
+   "typ": "use",
+   "at": 1796109986930,
+   "usd": 0.2865,
+   "text": "Flüge Tausch der FDW für Revision",
+   "tin": 75813,
+   "tout": 9488,
+   "srch": 4,
+   "updatedAt": 1796109986930
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109942604,
+ "updatedAt": 1796109986934,
  "reiseCache": {
   "flug": [],
   "transfer": [],
