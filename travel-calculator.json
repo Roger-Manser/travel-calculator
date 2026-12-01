@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-11-23",
   "verantwortlich": "",
-  "updatedAt": 1796039983956,
+  "updatedAt": 1796101910382,
   "profiles": [
    {
     "id": "ch",
@@ -236,10 +236,10 @@
   ],
   "fx": {
    "CHF": 1,
-   "EUR": 0.9157,
-   "USD": 0.8357,
-   "MXN": 0.0428,
-   "GBP": 1.0966
+   "EUR": 0.9153,
+   "USD": 0.8402,
+   "MXN": 0.0427,
+   "GBP": 1.0963
   },
   "classes": [
    {
@@ -298,12 +298,12 @@
   "ueZuschlag": 45,
   "ofRundung": 50,
   "fxStand": {
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "src": "EZB via Frankfurter"
   },
   "daily": {
-   "fx": "2026-11-30",
-   "jahr": "2026-11-30"
+   "fx": "2026-12-01",
+   "jahr": "2026-12-01"
   },
   "hotelMinEUR": 120,
   "depl": {
@@ -4561,7 +4561,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796040308495,
+ "updatedAt": 1796101910382,
  "reiseCache": {
   "flug": [],
   "transfer": [],
