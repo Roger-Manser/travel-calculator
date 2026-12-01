@@ -3035,12 +3035,23 @@
    "tout": 3860,
    "srch": 3,
    "updatedAt": 1796105910658
+  },
+  {
+   "id": "api-mx4b3xat7iqvj",
+   "typ": "use",
+   "at": 1796105950805,
+   "usd": 0.3027,
+   "text": "Flüge Einsatz",
+   "tin": 83079,
+   "tout": 8657,
+   "srch": 5,
+   "updatedAt": 1796105950805
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105910661,
+ "updatedAt": 1796105950805,
  "reiseCache": {
   "flug": [],
   "transfer": [],
