@@ -3747,7 +3747,7 @@
     "Installationstechniker"
    ],
    "anreiseModus": "oev",
-   "updatedAt": 1795440413070,
+   "updatedAt": 1796103110299,
    "maschinen": [
     "m-konv"
    ],
@@ -3755,12 +3755,12 @@
    "autoH": 0.7,
    "oevH": 0.75,
    "oevRetourChf": 44,
-   "parkenTagChf": 13.4,
+   "parkenTagChf": 27.86,
    "taxiEinfachChf": 160,
-   "anreiseBemerkung": "Distanz, Fahrzeit, ÖV-Dauer, Billettpreis (ZVV, ca. 2 x 22 CHF) und Taxipreis sind Schätzungen, nicht verifiziert. Parkieren: Online-Buchung P60/P65 ab 94 CHF pro Woche (ca. 13.40 CHF/Tag); vor Ort im P6 19 CHF pro Tag ab dem 8. Tag. Dorf ZH hat keinen Bahnhof; Anreise per Postauto nach Andelfingen oder Henggart, dann Bahn via Winterthur zum Flughafen. Fahrplanzeiten nicht ermittelbar, bitte auf sbb.ch prüfen.",
+   "anreiseBemerkung": "Parkieren: P6 Flughafen Zürich, 7 Tage CHF 195 geteilt durch 7 (offizieller Tarif bei Barzahlung vor Ort). Distanz, Fahrzeit, ÖV-Daten, Retourbillett und Taxipreis für 8458 Dorf nicht gefunden; bitte bei SBB/ZVV-Fahrplan und Taxianbieter prüfen.",
    "anreiseStand": {
-    "at": 1795440413070,
-    "src": "manuell"
+    "at": 1796103110299,
+    "src": "api"
    }
   },
   {
@@ -4564,12 +4564,23 @@
    "usd": 19,
    "text": "",
    "updatedAt": 1796101946924
+  },
+  {
+   "id": "api-mx49f1js2lp35",
+   "typ": "use",
+   "at": 1796103110296,
+   "usd": 0.1273,
+   "text": "Anreise Lars Baunack",
+   "tin": 34720,
+   "tout": 2786,
+   "srch": 3,
+   "updatedAt": 1796103110296
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796101988412,
+ "updatedAt": 1796103110299,
  "reiseCache": {
   "flug": [],
   "transfer": [],
