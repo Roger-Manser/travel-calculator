@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.7 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v8.8 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.7">
+<meta name="app-version" content="8.8">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,9 +446,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.7';
+const APP_VERSION = '8.8';
 const VERSION_HISTORY = [
-  { v: '8.7', d: '2026-12-01', t: '10:30', items: [
+  { v: '8.8', d: '2026-12-01', t: '11:00', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -2428,10 +2428,6 @@ function sonderHtml(k) {
       <label class="span4" style="grid-column:1/-1">Bemerkung<input data-sk="text" placeholder="z.B. Premium All-Inclusive, bis 10 h/Tag, Werke Griechenland und Rumänien" value="${esc(so.text || '')}"></label>
     </div></div>`;
 }
-function updateStammCloseBar() {
-  const bar = $('stammCloseBar');
-  if (bar) bar.style.display = (OPEN_K.size === 0 && OPEN_T.size === 0) ? 'none' : 'flex';
-}
 function renderKunden() {
   const q = $('kSearch').value.trim().toLowerCase();
   const list = DATA.kunden.slice().sort(byName).filter(k => !q || [k.name, k.ort, k.land, k.adresse, k.flughafen].join(' ').toLowerCase().includes(q));
@@ -3603,29 +3599,27 @@ stammTab.addEventListener('focusout', ev => {
     delete t.dataset._apOrig;
   }
 });
-// Sticky «Alle schliessen»-Button: sichtbar wenn mind. ein Detail offen
+// Sticky «Alle schliessen»-Button: sichtbar wenn mind. eine Card offen ist
+function updateStammCloseBar() {
+  const bar = $('stammCloseBar'); if (!bar) return;
+  const stammSec = document.querySelector('section[data-tab="stamm"]');
+  const anyOpen = stammSec && [...stammSec.querySelectorAll('.card.coll')].some(c => !c.classList.contains('closed'));
+  bar.style.display = anyOpen ? 'flex' : 'none';
+}
 document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
-  OPEN_K.clear();
-  OPEN_T.clear();
-  renderKunden();
-  renderTechs();
+  const stammSec = document.querySelector('section[data-tab="stamm"]');
+  stammSec.querySelectorAll('.card.coll').forEach(c => c.classList.add('closed'));
+  updateStammCloseBar();
 });
 // Sticky bar top = Headerhöhe
 (function() {
   const hdr = document.querySelector('header'), bar = document.getElementById('stammCloseBar');
   if (hdr && bar) bar.style.top = hdr.offsetHeight + 'px';
 })();
-function bindStammToggle() {} // leer – Tracking läuft via click unten
-// Stammdaten: open/close-State tracken via click auf stammTab
-// click feuert NACH dem Browser-Toggle → d.open ist bereits der neue Wert
+function bindStammToggle() {}
+// Nach jedem Card-Toggle im Stammdaten-Tab Bar aktualisieren
 stammTab.addEventListener('click', ev => {
-  const sum = ev.target.closest('summary'); if (!sum) return;
-  const d = sum.closest('details[data-kid], details[data-tid]'); if (!d) return;
-  // d.open ist jetzt der neue Wert (nach Toggle)
-  const s2 = d.dataset.kid !== undefined ? OPEN_K : OPEN_T;
-  const id = d.dataset.kid !== undefined ? d.dataset.kid : d.dataset.tid;
-  if (d.open) s2.add(id); else s2.delete(id);
-  updateStammCloseBar();
+  if (ev.target.closest('.card.coll > h2')) setTimeout(updateStammCloseBar, 0);
 });
 $('kSearch').addEventListener('input', renderKunden);
 const ratesTab = document.querySelector('section[data-tab="rates"]');
