@@ -2294,6 +2294,239 @@
    "ofCur": "EUR",
    "ofEdited": true,
    "ziel": "Schweiz"
+  },
+  {
+   "id": "mx4dk9e5v5wf2",
+   "name": "Tausch der FDW für Revision",
+   "gep": {},
+   "visa": {},
+   "aufgabeId": "mwqjbu8dl5opd",
+   "kundeId": "mx4de23bks0b3",
+   "techs": [
+    {
+     "id": "mwqa1sita14sv",
+     "flug": "",
+     "reiseModus": "flug",
+     "role": "inst",
+     "flugInfo": {
+      "hinflug": {
+       "datum": "2027-01-11",
+       "airline": "Pegasus Airlines",
+       "flugnummern": "PC 904 / PC 702",
+       "von": "VIE",
+       "ab": "14:50",
+       "nach": "FRU",
+       "an": "04:25",
+       "umsteigeort": "Istanbul (SAW), nicht verifiziert",
+       "dauer_h": 8.6
+      },
+      "rueckflug": {
+       "datum": "2027-01-14",
+       "airline": "Pegasus Airlines",
+       "flugnummern": "PC 703 (Anschluss nicht ermittelt)",
+       "von": "FRU",
+       "ab": "08:20",
+       "nach": "VIE",
+       "an": null,
+       "umsteigeort": "Istanbul (SAW), vermutet",
+       "dauer_h": null
+      },
+      "flugdauer_h": 8.6,
+      "umstiege": 1,
+      "preise": {
+       "eco": 564
+      },
+      "gepaeck": {},
+      "quelle": "https://www.edreams.com/flights/vienna-bishkek/VIE/FRU/",
+      "at": 1796109986933
+     },
+     "flugManuell": false,
+     "flugSrc": "online"
+    }
+   ],
+   "profileId": "mx4dfo9bzybb7",
+   "auftrag": "LM440009",
+   "bemerkung": "",
+   "maschId": "m-konv",
+   "preis": "ek",
+   "ab": "2027-01-11",
+   "rueck": "2027-01-14",
+   "ueInst": "",
+   "ueTrain": "",
+   "ueInst2": "",
+   "ueTrain2": "",
+   "instTage": "2",
+   "training": false,
+   "handTage": "",
+   "trainTage": "",
+   "klasse": "Economy",
+   "carMode": "auto",
+   "regel": "mit",
+   "man": {
+    "hotel": null,
+    "car": null,
+    "spesen": null
+   },
+   "ov": {
+    "hotel": "",
+    "car": "",
+    "spesen": "",
+    "nk": "",
+    "taxi": ""
+   },
+   "nkPausch": "",
+   "res": {
+    "at": 1796109986933,
+    "key": "{\"k\":\"mx4de23bks0b3\",\"ab\":\"2027-01-11\",\"i\":\"2\",\"tr\":false,\"h\":\"\",\"d\":\"\",\"t\":[\"mwqa1sita14sv:\"]}",
+    "auto": true,
+    "model": "claude-haiku-5-5",
+    "searches": 4,
+    "cur": "EUR",
+    "trip": "VIE–FRU · 11.01.2027–14.01.2027",
+    "data": {
+     "fluege": [
+      {
+       "techniker": "Johannes Strauss",
+       "von": "VIE",
+       "nach": "FRU",
+       "flugdauer_h": 8.6,
+       "umstiege": 1,
+       "preise_chf": {
+        "economy": 564,
+        "premium_economy": null,
+        "business": null
+       },
+       "zusatzgepaeck_chf": {
+        "economy": null,
+        "premium_economy": null,
+        "business": null
+       },
+       "hinflug": {
+        "datum": "2027-01-11",
+        "airline": "Pegasus Airlines",
+        "flugnummern": "PC 904 / PC 702",
+        "von": "VIE",
+        "ab": "14:50",
+        "nach": "FRU",
+        "an": "04:25",
+        "umsteigeort": "Istanbul (SAW), nicht verifiziert",
+        "dauer_h": 8.6
+       },
+       "rueckflug": {
+        "datum": "2027-01-14",
+        "airline": "Pegasus Airlines",
+        "flugnummern": "PC 703 (Anschluss nicht ermittelt)",
+        "von": "FRU",
+        "ab": "08:20",
+        "nach": "VIE",
+        "an": null,
+        "umsteigeort": "Istanbul (SAW), vermutet",
+        "dauer_h": null
+       },
+       "quelle": "https://www.edreams.com/flights/vienna-bishkek/VIE/FRU/",
+       "bemerkung": "Preis: Richtwert für Mo 04.01.–Mo 11.01.2027 (Hin 314 €, Rück 302 € pro Person, Economy), nicht für die Reisedaten gebucht; umgerechnet 616 € × 0.9155. Hinflug PC 904 laut Fahrplan Stand Nov 2026 mit einem Stopp, Ankunft am Folgetag um 04:25; Umstiegszeit und Verfügbarkeit für 11.01.2027 nicht bestätigt. Rückflug PC 703 stammt aus einem Fahrplan eines anderen Datums; Anschluss SAW–VIE und Landezeit in Wien nicht ermittelt, daher Erreichbarkeit (Landung VIE bis 22:00) nicht bestätigt. Quellen widersprechen sich zu Direktflügen (Expedia: nur Direktflüge; Google: keine Direktflüge). Hotel: 3 Nächte, nicht Teil der Flugsuche. Zusatzgepäck, Premium-Economy und Business nicht gefunden."
+      }
+     ],
+     "wechselkurs": {
+      "chf_pro_einheit": 0.9155,
+      "waehrung": "EUR"
+     },
+     "visa": [
+      {
+       "nationalitaet": "Österreich",
+       "benoetigt": "nein",
+       "art": "Visumfreie Einreise (Kurzaufenthalt bis 60 Tage); für Montagearbeit ist zusätzlich eine Arbeitsgenehmigung zu prüfen",
+       "kosten_chf": null,
+       "vorlauf_tage": null,
+       "hinweis": "Quellen bestätigen die visumfreie Einreise, sagen aber klar, dass Arbeit eine separate Arbeitsgenehmigung oder ein Arbeitsvisum erfordert; ein Business-Visum (Typ B, bis 90 Tage) braucht eine Einladung einer kirgisischen Firma. Kosten und Bearbeitungszeit für die Arbeitsgenehmigung sind nicht ermittelt; bitte bei der kirgisischen Botschaft oder beim Kunden klären."
+      }
+     ],
+     "zusammenfassung": "Der Richtpreis für Johannes Strauss liegt bei rund 564 CHF für Economy-Retour, aber die Flugzeiten sind für 11.–14.01.2027 nicht bestätigt und die Rückflug-Erreichbarkeit ist offen. Österreicher brauchen für die Einreise kein Visum, für die Montagearbeit muss jedoch eine Arbeitsgenehmigung geklärt werden. Premium Economy, Business und Zusatzgepäck konnten nicht ermittelt werden.",
+     "quellen": [
+      {
+       "titel": "eDreams: Flüge Wien–Bischkek (Preise)",
+       "url": "https://www.edreams.com/flights/vienna-bishkek/VIE/FRU/"
+      },
+      {
+       "titel": "Omio: Flug Wien–Bischkek mit Pegasus (Fahrplan)",
+       "url": "https://www.omio.com/de-at/fluege/wien/bischkek-qwnll"
+      },
+      {
+       "titel": "Aviability: PC703 Pegasus Bischkek–Istanbul",
+       "url": "https://aviability.com/flight-number/flight-pc703-pegasus-airlines"
+      },
+      {
+       "titel": "Embassies.net: Kyrgyzstan visa for Austrian citizens",
+       "url": "https://embassies.net/kyrgyzstan-visa-for-austrian-citizens"
+      },
+      {
+       "titel": "Visa Atlas: Kyrgyzstan Business eVisa",
+       "url": "https://visaatlas.org/visas/kyrgyzstan/business-evisa"
+      },
+      {
+       "titel": "Wise: EUR to CHF Wechselkurs",
+       "url": "https://wise.com/us/currency-converter/eur-to-chf-rate"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "url": "https://embassies.net/kyrgyzstan-visa-for-austria-citizens",
+      "title": "Kyrgyzstan visa requirements for Austrian citizens"
+     },
+     {
+      "url": "https://embassyinformation.com/visa/at/kyrgyzstan/",
+      "title": "Kyrgyzstan Visa for Austrian Passport Holders: The Real Answer"
+     },
+     {
+      "url": "https://www.edreams.com/flights/vienna-bishkek/VIE/FRU/",
+      "title": "eDreams: Flüge Wien–Bischkek (Preise)"
+     },
+     {
+      "url": "https://www.omio.com/de-at/fluege/wien/bischkek-qwnll",
+      "title": "Omio: Flug Wien–Bischkek mit Pegasus (Fahrplan)"
+     },
+     {
+      "url": "https://aviability.com/flight-number/flight-pc703-pegasus-airlines",
+      "title": "Aviability: PC703 Pegasus Bischkek–Istanbul"
+     },
+     {
+      "url": "https://embassies.net/kyrgyzstan-visa-for-austrian-citizens",
+      "title": "Embassies.net: Kyrgyzstan visa for Austrian citizens"
+     },
+     {
+      "url": "https://visaatlas.org/visas/kyrgyzstan/business-evisa",
+      "title": "Visa Atlas: Kyrgyzstan Business eVisa"
+     },
+     {
+      "url": "https://wise.com/us/currency-converter/eur-to-chf-rate",
+      "title": "Wise: EUR to CHF Wechselkurs"
+     },
+     {
+      "url": "https://www.edreams.de/flug/wien-bischkek/VIE/FRU/",
+      "title": "Ab 239€ - Billige Flüge von Wien nach Bischkek - eDreams"
+     },
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-vienna-to-bishkek.html?gl=AT&hl=de",
+      "title": "Günstige Flüge von Wien nach Bischkek finden (VIE – BSZ) – Google Flüge"
+     }
+    ]
+   },
+   "ofEdit": {
+    "all|flight": {
+     "cur": "EUR",
+     "ppu": 2000
+    }
+   },
+   "useApi": false,
+   "ovSrc": {},
+   "createdAt": 1796110072205,
+   "updatedAt": 1796110072205,
+   "total": 8161.99683,
+   "ofTotal": 10400,
+   "ofCur": "EUR",
+   "ofEdited": true,
+   "ziel": "Kirgisistan"
   }
  ],
  "aufgaben": [
@@ -3425,7 +3658,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109986934,
+ "updatedAt": 1796110072206,
  "reiseCache": {
   "flug": [],
   "transfer": [],
