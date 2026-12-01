@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v9.6 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.7 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="9.6">
+<meta name="app-version" content="9.7">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,11 +446,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '9.6';
+const APP_VERSION = '9.7';
 const VERSION_HISTORY = [
-  { v: '9.6', d: '2026-12-01', t: '14:18', items: [
-    'Feature: Reise-Cache wird vor API-Abfrage geprüft – gespeicherte Flugpreise für eine Strecke werden automatisch übernommen, keine unnötige API-Abfrage',
-    'Feature: Kalkulation aus Reise-Cache zeigt Hinweis mit Datum der gespeicherten Preise und Quelle «aus Reise-Cache»',
+  { v: '9.7', d: '2026-12-01', t: '14:21', items: [
+    'Feature: Migration v9.7: Flugpreise aus allen bestehenden Einsätzen werden einmalig in den Reise-Cache nachgeführt',
+    'Feature: Kalkulation aus Reise-Cache zeigt Hinweis mit Datum und Quelle',
     'Priorität: Manuell > Strecken-Speicher (früherer Einsatz) > Reise-Cache (Preise) > API',
   ] },
   { v: '8.0', d: '2026-12-01', t: '10:00', items: [
@@ -1316,6 +1316,59 @@ function ensureData(d) {
     if (!t.anreiseStand && t.anreiseAusgewertet) t.anreiseStand = { at: t.anreiseAusgewertet, src: 'api' };
   });
   d.kunden.forEach(k => { if (!k.calcStand && k.ausgewertet) k.calcStand = { at: k.ausgewertet, src: 'api' }; });
+  // Migration v9.7: Flug- und Transferdaten aus bestehenden Einsätzen in den Reise-Cache nachführen (einmalig)
+  if (!d._rcMigrated) {
+    d.einsaetze.forEach(e => {
+      const k = (d.kunden || []).find(x => x.id === e.kundeId);
+      // Flugpreise
+      (e.techs || []).forEach(s => {
+        const fi = s.flugInfo; if (!fi || !fi.preise) return;
+        const t = (d.techniker || []).find(x => x.id === s.id);
+        const ap1 = String((t && t.flughafen) || (fi.hinflug && fi.hinflug.von) || '').toUpperCase().slice(0, 3);
+        const ap2 = String((fi.hinflug && fi.hinflug.nach) || (k && k.flughafen) || '').toUpperCase().slice(0, 3);
+        if (!ap1 || !ap2) return;
+        const at = fi.at || e.updatedAt || 0;
+        ['eco', 'pe', 'bus'].forEach(cls => {
+          const chf = fi.preise[cls]; if (!isFinite(chf) || chf <= 0) return;
+          const key = `${ap1}>${ap2}`, rc = d.reiseCache.flug;
+          const existing = rc.find(x => x.key === key && x.klasse === cls);
+          if (!existing || at > existing.at) {
+            const entry = { key, ap1, ap2, klasse: cls, chf, src: 'migration', at };
+            const idx = rc.findIndex(x => x.key === key && x.klasse === cls);
+            if (idx >= 0) rc[idx] = entry; else rc.push(entry);
+          }
+        });
+      });
+      // Transfer Flughafen→Kunde (km + Fahrzeit aus Kundenstamm)
+      if (k && k.flughafen && isFinite(k.distanzKm) && isFinite(k.fahrzeitMin)) {
+        const ap = String(k.flughafen).toUpperCase().slice(0, 3);
+        const at = (k.calcStand && k.calcStand.at) || e.updatedAt || 0;
+        const key = `${ap}>${e.kundeId}`, rc = d.reiseCache.transfer;
+        const existing = rc.find(x => x.key === key);
+        if (!existing || at > existing.at) {
+          const entry = { key, ap, kid: e.kundeId, kName: k.name, km: k.distanzKm, fahrzeitH: k.fahrzeitMin / 60, chf: NaN, modus: 'Mietwagen', src: 'migration', at };
+          const idx = rc.findIndex(x => x.key === key);
+          if (idx >= 0) rc[idx] = entry; else rc.push(entry);
+        }
+      }
+      // Direktfahrten Wohnort→Kunde
+      (e.techs || []).forEach(s => {
+        if (!s.autoZiel || !isFinite(s.autoZiel.km)) return;
+        const t = (d.techniker || []).find(x => x.id === s.id);
+        if (!t || !e.kundeId) return;
+        const k2 = (d.kunden || []).find(x => x.id === e.kundeId);
+        const key = `${s.id}>${e.kundeId}`, rc = d.reiseCache.autoZiel;
+        const at = s.autoZiel.at || e.updatedAt || 0;
+        const existing = rc.find(x => x.key === key);
+        if (!existing || at > existing.at) {
+          const entry = { key, tid: s.id, kid: e.kundeId, tName: t.name, kName: k2 ? k2.name : e.kundeId, km: s.autoZiel.km, fahrzeitH: s.autoZiel.fahrzeitH, src: 'migration', at };
+          const idx = rc.findIndex(x => x.key === key);
+          if (idx >= 0) rc[idx] = entry; else rc.push(entry);
+        }
+      });
+    });
+    d._rcMigrated = true;
+  }
   d.updatedAt = d.updatedAt || 0;
   return d;
 }
