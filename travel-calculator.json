@@ -2006,6 +2006,245 @@
    "ofCur": "EUR",
    "ofEdited": false,
    "ziel": "Deutschland"
+  },
+  {
+   "id": "mx4b61ikjv7oa",
+   "name": "FitCheck – PCCL Labels Pakistan (Pvt.) Limited – 13.12.2026",
+   "gep": {},
+   "visa": {},
+   "aufgabeId": "mwqjcgh9pc2au",
+   "kundeId": "mx4awczcyk1e2",
+   "techs": [
+    {
+     "id": "mwt9jjt153r8q",
+     "flug": "",
+     "reiseModus": "flug",
+     "role": "inst",
+     "flugInfo": {
+      "hinflug": {
+       "datum": "2026-12-13",
+       "airline": "Turkish Airlines",
+       "flugnummern": null,
+       "von": "FRA",
+       "ab": "15:05",
+       "nach": "KHI",
+       "an": "04:20",
+       "umsteigeort": "Istanbul (IST)",
+       "dauer_h": 9.25
+      },
+      "rueckflug": {
+       "datum": "2026-12-19",
+       "airline": "Turkish Airlines",
+       "flugnummern": null,
+       "von": "KHI",
+       "ab": "06:15",
+       "nach": "FRA",
+       "an": "13:55",
+       "umsteigeort": "Istanbul (IST)",
+       "dauer_h": 11.67
+      },
+      "flugdauer_h": 9.25,
+      "umstiege": 1,
+      "preise": {},
+      "gepaeck": {},
+      "quelle": "https://flights.idealo.com/route/Frankfurt-FRA/Karachi-KHI/",
+      "at": 1796105950810
+     },
+     "flugManuell": false,
+     "flugSrc": "online"
+    }
+   ],
+   "profileId": "ch",
+   "auftrag": "ECS340075",
+   "bemerkung": "",
+   "maschId": "m-konv",
+   "preis": "ek",
+   "ab": "2026-12-13",
+   "rueck": "2026-12-19",
+   "ueInst": "10",
+   "ueTrain": "",
+   "ueInst2": "",
+   "ueTrain2": "",
+   "instTage": "5",
+   "training": false,
+   "handTage": "",
+   "trainTage": "",
+   "klasse": "Economy",
+   "carMode": "auto",
+   "regel": "mit",
+   "man": {
+    "hotel": null,
+    "car": null,
+    "spesen": null
+   },
+   "ov": {
+    "hotel": "",
+    "car": "",
+    "spesen": "",
+    "nk": "",
+    "taxi": ""
+   },
+   "nkPausch": "",
+   "res": {
+    "at": 1796105950808,
+    "key": "{\"k\":\"mx4awczcyk1e2\",\"ab\":\"2026-12-13\",\"i\":\"5\",\"tr\":false,\"h\":\"\",\"d\":\"\",\"t\":[\"mwt9jjt153r8q:\"]}",
+    "auto": true,
+    "model": "claude-haiku-5-5",
+    "searches": 5,
+    "cur": "CHF",
+    "trip": "FRA–KHI · 13.12.2026–19.12.2026",
+    "data": {
+     "fluege": [
+      {
+       "techniker": "Achim Storch",
+       "von": "FRA",
+       "nach": "KHI",
+       "flugdauer_h": 9.25,
+       "umstiege": 1,
+       "preise_chf": {
+        "economy": null,
+        "premium_economy": null,
+        "business": null
+       },
+       "zusatzgepaeck_chf": {
+        "economy": null,
+        "premium_economy": null,
+        "business": null
+       },
+       "hinflug": {
+        "datum": "2026-12-13",
+        "airline": "Turkish Airlines",
+        "flugnummern": null,
+        "von": "FRA",
+        "ab": "15:05",
+        "nach": "KHI",
+        "an": "04:20",
+        "umsteigeort": "Istanbul (IST)",
+        "dauer_h": 9.25
+       },
+       "rueckflug": {
+        "datum": "2026-12-19",
+        "airline": "Turkish Airlines",
+        "flugnummern": null,
+        "von": "KHI",
+        "ab": "06:15",
+        "nach": "FRA",
+        "an": "13:55",
+        "umsteigeort": "Istanbul (IST)",
+        "dauer_h": 11.67
+       },
+       "quelle": "https://flights.idealo.com/route/Frankfurt-FRA/Karachi-KHI/",
+       "bemerkung": "Nicht als buchbarer Flug verifiziert: Fahrplandaten stammen aus Aggregatoren (idealo, wego) und nicht von der Airline für die Reisedaten bestätigt. Hinflug 13.12. (Sonntag): Abflug 15:05 erfüllt die Vorgabe ab 09:00; Ankunft KHI 04:20 am 14.12. Rückflug 19.12. (Samstag): Ankunft FRA 13:55 erfüllt die Vorgabe bis 21:30. Die Dauer des Hinflugs wird je Quelle unterschiedlich angegeben (9h15 bzw. 10h15); Wert 9.25 verwendet. Preise und Zusatzgepäck (30 kg) nicht ermittelt. Google nennt für Turkish FRA–KHI typische Preise von 670 bis 1'350 EUR (ohne Datumsbezug, nicht in CHF umgerechnet). Flugnummern und Tarife vor Buchung prüfen."
+      }
+     ],
+     "wechselkurs": {
+      "chf_pro_einheit": 0.002989,
+      "waehrung": "CHF"
+     },
+     "visa": [
+      {
+       "nationalitaet": "Deutsch",
+       "benoetigt": "ja",
+       "art": "Pakistan Business e-Visa (Single Entry, 30 Tage) über das offizielle Pakistan Online Visa System",
+       "kosten_chf": null,
+       "vorlauf_tage": 3,
+       "hinweis": "Business-e-Visa laut Quelle 25 bis 50 USD (single) bzw. 50 bis 150 USD (multiple); Umrechnung in CHF nicht verifiziert. Gratis-VPA für Deutsche laut Wikipedia seit 1.1.2026 ausgesetzt, eine Quelle nennt sie noch als gültig; Angaben vor Antrag bei der pakistanischen Vertretung prüfen. Antrag 48 bis 72 Stunden vor Reise einreichen; Boarding ohne gültige Genehmigung kann verweigert werden. Für Montagearbeiten Geschäftszweck angeben."
+      }
+     ],
+     "zusammenfassung": "Es gibt keine Direktverbindung FRA–KHI; für den Hinflug am 13.12. ist eine Turkish-Airlines-Verbindung über Istanbul mit Abflug 15:05 dokumentiert, der Rückflug am 19.12. (ab KHI 06:15, an FRA 13:55) erfüllt die Erreichbarkeit. Flugnummern, Preise und Zusatzgepäck sind nicht verifiziert und müssen vor Buchung bei der Airline geprüft werden. Deutsche benötigen für Pakistan eine eVisa für Geschäftsreisen mit Montagearbeit; die Gebühr liegt laut Quellen bei rund 25 bis 150 USD, vorzugsweise 3 Tage im Voraus beantragen.",
+     "quellen": [
+      {
+       "titel": "Frankfurt–Karachi Flugplan (idealo)",
+       "url": "https://flights.idealo.com/route/Frankfurt-FRA/Karachi-KHI/"
+      },
+      {
+       "titel": "Karachi–Frankfurt Flugplan (wego)",
+       "url": "https://om.wego.com/en/schedules/khi/fra/flight-schedules-from-karachi-to-frankfurt"
+      },
+      {
+       "titel": "Frankfurt–Karachi Flugübersicht (Google Flights)",
+       "url": "https://www.google.com/travel/flights/flights-from-frankfurt-to-karachi.html"
+      },
+      {
+       "titel": "Visa policy of Pakistan (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Pakistan"
+      },
+      {
+       "titel": "Travel to Pakistan for Germany citizenship (Visit World)",
+       "url": "https://visitworld.today/pakistan/germany-citizenship/travel"
+      },
+      {
+       "titel": "Pakistani visa requirements for German citizens (Sherpa)",
+       "url": "https://apply.joinsherpa.com/visa/pakistan/german-citizens?language=en-US"
+      },
+      {
+       "titel": "Pakistan E-Visa 2026 (Gebühren)",
+       "url": "https://pakistanembassyinfo.com/e-visa"
+      },
+      {
+       "titel": "PKR zu CHF Wechselkurs (Wise)",
+       "url": "https://wise.com/us/currency-converter/pkr-to-chf-rate"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "url": "https://www.flightconnections.com/flights-from-fra-to-khi",
+      "title": "Flights from Frankfurt to Karachi: FRA to KHI Flights + Flight Schedules"
+     },
+     {
+      "url": "https://visitworld.today/pakistan/germany-citizenship/travel",
+      "title": "Visit World - German Citizens Traveling to Pakistan: Entry Rules, Visa Requirements & Regulations"
+     },
+     {
+      "url": "https://flights.idealo.com/route/Frankfurt-FRA/Karachi-KHI/",
+      "title": "Frankfurt–Karachi Flugplan (idealo)"
+     },
+     {
+      "url": "https://om.wego.com/en/schedules/khi/fra/flight-schedules-from-karachi-to-frankfurt",
+      "title": "Karachi–Frankfurt Flugplan (wego)"
+     },
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-frankfurt-to-karachi.html",
+      "title": "Frankfurt–Karachi Flugübersicht (Google Flights)"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Pakistan",
+      "title": "Visa policy of Pakistan (Wikipedia)"
+     },
+     {
+      "url": "https://apply.joinsherpa.com/visa/pakistan/german-citizens?language=en-US",
+      "title": "Pakistani visa requirements for German citizens (Sherpa)"
+     },
+     {
+      "url": "https://pakistanembassyinfo.com/e-visa",
+      "title": "Pakistan E-Visa 2026 (Gebühren)"
+     },
+     {
+      "url": "https://wise.com/us/currency-converter/pkr-to-chf-rate",
+      "title": "PKR zu CHF Wechselkurs (Wise)"
+     },
+     {
+      "url": "https://in.trip.com/flights/frankfurt-to-karachi/airfares-fra-khi/",
+      "title": "Frankfurt to Karachi Flight tickets from ₹ 19,507"
+     }
+    ]
+   },
+   "ofEdit": {
+    "all|flight": {
+     "cur": "EUR",
+     "ppu": 2500
+    }
+   },
+   "useApi": false,
+   "ovSrc": {},
+   "createdAt": 1796106049580,
+   "updatedAt": 1796106049580,
+   "total": 16299.833129999999,
+   "ofTotal": 19923.89,
+   "ofCur": "EUR",
+   "ofEdited": true,
+   "ziel": "Schweiz"
   }
  ],
  "aufgaben": [
@@ -3051,7 +3290,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105950805,
+ "updatedAt": 1796106049581,
  "reiseCache": {
   "flug": [],
   "transfer": [],
