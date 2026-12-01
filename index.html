@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.0 – API-Preisdefaults korrigiert: Haiku 5.5 (0.10/0.50 statt 2/10 pro Mio. Tokens) -->
+<!-- Gallus Travel Calculator v8.1 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.0">
+<meta name="app-version" content="8.1">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -217,7 +217,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="card"><h2>Reiseplan &amp; Einreise</h2>
     <div id="plan"></div>
   </div>
-  <div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center">Kostenübersicht <span class="csum" id="costSum"></span><button class="btn sec sm" id="btnCostCollapse" title="Alle Gruppen schliessen" hidden>Alle schliessen ✕</button></h2>
+  <div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center">Kostenübersicht <span class="csum" id="costSum"></span><button class="btn sec sm" id="btnCostCollapse" hidden>Alle aufklappen ▾</button></h2>
     <div style="overflow-x:auto">
     <table id="costTable"><thead><tr><th>Posten</th><th class="num">Menge</th><th class="num">Satz</th><th class="num">Betrag CHF</th></tr></thead><tbody></tbody></table>
     </div>
@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <!-- ============ Stammdaten ============ -->
 <section class="tab" data-tab="stamm" hidden>
-  <div id="stammCloseBar"><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
+  <div id="stammCloseBar" hidden><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
   <div class="card"><h2>Kunden</h2>
     <p class="muted" style="margin-top:0">Adresse erfassen und «Adresse auswerten» klicken: Claude ermittelt per API Land, Ort, den nächsten geeigneten Flughafen, die Distanz und die Fahrzeit. Alle Werte bleiben änderbar.</p>
     <div class="row" style="margin-bottom:10px"><input id="kSearch" placeholder="Kunden suchen …" style="max-width:340px"><button class="btn sec" id="btnAddKunde">+ Kunde</button></div>
@@ -446,8 +446,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.0';
+const APP_VERSION = '8.1';
 const VERSION_HISTORY = [
+  { v: '8.1', d: '2026-12-01', t: '10:30', items: [
+    'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
+    'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
+    'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
+  ] },
   { v: '8.0', d: '2026-12-01', t: '10:00', items: [
     'Bugfix: API-Kostenabschätzung korrigiert – Standardpreise auf Claude Haiku 5.5 gesetzt (Input 0.10, Output 0.50 pro Mio. Tokens statt fälschlicherweise Sonnet 5.5 mit 2/10)',
     'Migration: gespeicherte Sonnet-5.5-Preise werden automatisch auf Haiku-5.5-Preise umgestellt',
@@ -1323,8 +1328,8 @@ CFG.theme = cfgStored.theme || 'auto';
 // Migration v7.0: Sonnet-Default auf Haiku umstellen (nur wenn noch der alte Default gespeichert war)
 if (CFG.ai.model === 'claude-sonnet-5-5' && (!cfgStored.ai || cfgStored.ai.model === 'claude-sonnet-5-5')) CFG.ai.model = 'claude-haiku-5-5';
 if (CFG.ai.autoRes === undefined) CFG.ai.autoRes = true;
-// Migration v8.0: Sonnet-5.5-Preisdefaults auf Haiku-5.5 korrigieren (wer noch '2'/'10' gespeichert hat)
-if (cfgStored.ai && cfgStored.ai.pIn === '2' && cfgStored.ai.pOut === '10') { cfgStored.ai.pIn = '0.1'; cfgStored.ai.pOut = '0.5'; localStorage.setItem('travelCalcCfg', JSON.stringify(cfgStored)); }
+// Migration v8.0: Sonnet-5.5-Preisdefaults auf Haiku-5.5 korrigieren (wer noch 2/10 gespeichert hat – als String oder Zahl)
+if (cfgStored.ai && (cfgStored.ai.pIn == 2 && cfgStored.ai.pOut == 10)) { cfgStored.ai.pIn = '0.1'; cfgStored.ai.pOut = '0.5'; localStorage.setItem('travelCalcCfg', JSON.stringify(cfgStored)); }
 CFG.ai = Object.assign({ pIn: '0.1', pOut: '0.5', pSearch: '0.01', warnUsd: '2' }, CFG.ai);
 CFG.offer = Object.assign({ lang: 'de', cur: 'auto' }, cfgStored.offer);
 if (!CFG.offer.v40) { CFG.offer.cur = 'auto'; CFG.offer.v40 = true; } // v4.0: Währung nach Kundenland
@@ -2190,6 +2195,16 @@ async function copyOffer() {
   } catch (e) { toast('Kopieren nicht möglich: ' + e.message); }
 }
 const OPEN_G = new Set();
+let _lastGroups = []; // alle Gruppen-Namen der letzten render-Runde
+function updateCostCollapseBtn(lines) {
+  const btn = $('btnCostCollapse');
+  if (!btn) return;
+  _lastGroups = [...new Set(lines.map(l => l.grp))];
+  if (_lastGroups.length === 0) { btn.hidden = true; return; }
+  btn.hidden = false;
+  const allOpen = _lastGroups.length > 0 && _lastGroups.every(g => OPEN_G.has(g));
+  btn.textContent = allOpen ? 'Alle schliessen ✕' : 'Alle aufklappen ▾';
+}
 function linesHtml(lines, coll) {
   let g = null, h = '', gi = -1;
   const sums = {}; lines.forEach(l => sums[l.grp] = (sums[l.grp] || 0) + (l.chf || 0));
@@ -2265,7 +2280,7 @@ function render() {
   const warnCount = r.msgs.filter(([t]) => t !== 'info').length;
   $('costSum').textContent = `CHF ${fmt(r.total)}${warnCount ? ` · ${warnCount} Hinweis${warnCount > 1 ? 'e' : ''}` : ''}`;
   $('costTable').tBodies[0].innerHTML = linesHtml(r.lines, true) + `<tr class="total"><td colspan="3">Total${r.valid.length > 1 ? ` (${r.valid.length} Techniker)` : ''}${r.sonder ? ' – nach Preisliste (Vergleich)' : ''}</td><td class="num">CHF ${fmt(r.total)}${eurTxt}</td></tr>`;
-  $('btnCostCollapse').hidden = r.lines.length === 0;
+  updateCostCollapseBtn(r.lines);
   const sb = $('sonderBox');
   if (r.sonder) {
     const so = r.sonder, dif = so.chf - r.total;
@@ -2413,10 +2428,15 @@ function sonderHtml(k) {
       <label class="span4" style="grid-column:1/-1">Bemerkung<input data-sk="text" placeholder="z.B. Premium All-Inclusive, bis 10 h/Tag, Werke Griechenland und Rumänien" value="${esc(so.text || '')}"></label>
     </div></div>`;
 }
+function updateStammCloseBar() {
+  const bar = $('stammCloseBar');
+  if (bar) bar.hidden = OPEN_K.size === 0 && OPEN_T.size === 0;
+}
 function renderKunden() {
   const q = $('kSearch').value.trim().toLowerCase();
   const list = DATA.kunden.slice().sort(byName).filter(k => !q || [k.name, k.ort, k.land, k.adresse, k.flughafen].join(' ').toLowerCase().includes(q));
   $('kundenList').innerHTML = list.length ? list.map(kundeHtml).join('') : `<p class="muted">${DATA.kunden.length ? 'Keine Treffer.' : 'Noch keine Kunden erfasst.'}</p>`;
+  updateStammCloseBar();
 }
 const OPEN_T = new Set();
 const YEAR_MS = 365 * 864e5;
@@ -2477,6 +2497,7 @@ function techHtml(t) {
 }
 function renderTechs() {
   $('techList').innerHTML = DATA.techniker.length ? DATA.techniker.slice().sort(byName).map(techHtml).join('') : '<p class="muted">Noch keine Techniker erfasst.</p>';
+  updateStammCloseBar();
 }
 const TNUM = ['gepaeckKg', 'autoH', 'oevH', 'anreiseKm', 'oevRetourChf', 'parkenTagChf', 'taxiEinfachChf'];
 const MODUS = { auto: 'Auto', oev: 'ÖV', taxi: 'Taxi' };
@@ -3600,6 +3621,7 @@ stammTab.addEventListener('click', ev => {
     const s2 = d.dataset.kid !== undefined ? OPEN_K : OPEN_T;
     const id = d.dataset.kid || d.dataset.tid;
     if (d.open) s2.add(id); else s2.delete(id);
+    updateStammCloseBar();
   }, 0);
 });
 $('kSearch').addEventListener('input', renderKunden);
@@ -3650,8 +3672,15 @@ $('costTable').addEventListener('pointerdown', ev => { // pointerdown: greift au
   if (open) OPEN_G.add(g); else OPEN_G.delete(g);
   tr.classList.toggle('open', open);
   tr.parentElement.querySelectorAll('tr.gl').forEach(x => { if (x.dataset.gl === g) x.classList.toggle('hid', !open); });
+  // Button-Text direkt aktualisieren ohne re-render
+  const btn2 = $('btnCostCollapse');
+  if (btn2 && _lastGroups.length > 0) btn2.textContent = _lastGroups.every(gg => OPEN_G.has(gg)) ? 'Alle schliessen ✕' : 'Alle aufklappen ▾';
 });
-$('btnCostCollapse').addEventListener('click', () => { OPEN_G.clear(); render(); });
+$('btnCostCollapse').addEventListener('click', () => {
+  const allOpen = _lastGroups.length > 0 && _lastGroups.every(g => OPEN_G.has(g));
+  if (allOpen) { OPEN_G.clear(); } else { _lastGroups.forEach(g => OPEN_G.add(g)); }
+  render();
+});
 $('budAuf').addEventListener('click', () => budBook('auf'));
 $('budStand').addEventListener('click', () => budBook('stand'));
 $('budList').addEventListener('click', ev => { const b = ev.target.closest('[data-budel]'); if (!b) return; if (!confirm('Diese Buchung löschen?')) return; const id = b.dataset.budel; DATA.deleted[id] = Date.now(); DATA.apiLog = DATA.apiLog.filter(e => e.id !== id); changed(); renderBudget(); });
