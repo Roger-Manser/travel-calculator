@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.8 – Stammdaten toggle-Fix via contains(); Kostenübersicht-Btn immer sichtbar wenn Zeilen vorhanden -->
+<!-- Gallus Travel Calculator v7.9 – Stammdaten: OPEN_K/T via click statt toggle; Kostenübersicht-Btn sichtbar wenn Zeilen vorhanden -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.8">
+<meta name="app-version" content="7.9">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,11 +446,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.8';
+const APP_VERSION = '7.9';
 const VERSION_HISTORY = [
-  { v: '7.8', d: '2026-12-01', t: '06:40', items: [
-    'Bugfix: «Alle schliessen» Stammdaten – toggle-Event via stammTab.contains() geprüft; entfernte Elemente befüllen die Sets nicht mehr',
-    '«Alle schliessen» Kostenübersicht – Button sofort sichtbar sobald Kalkulationszeilen vorhanden sind',
+  { v: '7.9', d: '2026-12-01', t: '07:00', items: [
+    'Bugfix: «Alle schliessen» Stammdaten – OPEN_K/OPEN_T werden jetzt via click auf summary gepflegt (statt toggle-Event der asynchron und unzuverlässig feuert)',
+    '«Alle schliessen» Kostenübersicht – Button sichtbar sobald Kalkulationszeilen vorhanden sind (Kunde + Techniker wählen)',
   ] },
   { v: '7.6', d: '2026-12-01', t: '06:20', items: [
     'Bugfix: «Alle schliessen» in Stammdaten funktioniert jetzt korrekt (Sets werden geleert + Re-Render)',
@@ -3586,7 +3586,16 @@ document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
   const hdr = document.querySelector('header'), bar = document.getElementById('stammCloseBar');
   if (hdr && bar) bar.style.top = hdr.offsetHeight + 'px';
 })();
-stammTab.addEventListener('toggle', ev => { const d = ev.target; if (!stammTab.contains(d)) return; const s2 = d.matches('details[data-kid]') ? OPEN_K : d.matches('details[data-tid]') ? OPEN_T : null; const id = d.dataset.kid || d.dataset.tid; if (s2) { if (d.open) s2.add(id); else s2.delete(id); } }, true);
+stammTab.addEventListener('click', ev => {
+  const sum = ev.target.closest('summary'); if (!sum) return;
+  const d = sum.closest('details[data-kid], details[data-tid]'); if (!d) return;
+  // Nach dem click hat details den neuen open-Wert noch nicht – wir lesen ihn nach einem Tick
+  setTimeout(() => {
+    const s2 = d.dataset.kid !== undefined ? OPEN_K : OPEN_T;
+    const id = d.dataset.kid || d.dataset.tid;
+    if (d.open) s2.add(id); else s2.delete(id);
+  }, 0);
+});
 $('kSearch').addEventListener('input', renderKunden);
 const ratesTab = document.querySelector('section[data-tab="rates"]');
 ratesTab.addEventListener('change', onRatesChange);
