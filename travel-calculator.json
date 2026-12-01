@@ -2710,14 +2710,14 @@
    "id": "mx4de23bks0b3",
    "name": "Triada Print Flex",
    "adresse": "28a Gogolya Street",
-   "land": "",
+   "land": "Kirgisistan",
    "ort": "720021 Bishkek",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796109823251
+   "updatedAt": 1796109832085
   }
  ],
  "apiLog": [
@@ -3345,7 +3345,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796109823251,
+ "updatedAt": 1796109832085,
  "reiseCache": {
   "flug": [],
   "transfer": [],
