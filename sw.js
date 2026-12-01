@@ -1,5 +1,5 @@
-// Gallus Travel Calculator – Service Worker v7.7
-const CACHE_NAME = 'travel-calc-v7.7';
+// Gallus Travel Calculator – Service Worker v7.8
+const CACHE_NAME = 'travel-calc-v7.8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', e => {

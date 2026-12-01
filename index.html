@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.7 – Alle schliessen Stammdaten: toggle-Race-Condition gefixt; Kostenübersicht-Btn immer sichtbar -->
+<!-- Gallus Travel Calculator v7.8 – Stammdaten toggle-Fix via contains(); Kostenübersicht-Btn immer sichtbar wenn Zeilen vorhanden -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.7">
+<meta name="app-version" content="7.8">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,11 +446,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.7';
+const APP_VERSION = '7.8';
 const VERSION_HISTORY = [
-  { v: '7.7', d: '2026-12-01', t: '06:30', items: [
-    'Bugfix: «Alle schliessen» in Stammdaten – toggle-Event beim Re-Render hat die Sets sofort wieder befüllt; jetzt durch Flag blockiert',
-    '«Alle schliessen» in Kostenübersicht: Button erscheint sobald mehr als eine Gruppe vorhanden ist (nicht erst beim Aufklappen)',
+  { v: '7.8', d: '2026-12-01', t: '06:40', items: [
+    'Bugfix: «Alle schliessen» Stammdaten – toggle-Event via stammTab.contains() geprüft; entfernte Elemente befüllen die Sets nicht mehr',
+    '«Alle schliessen» Kostenübersicht – Button sofort sichtbar sobald Kalkulationszeilen vorhanden sind',
   ] },
   { v: '7.6', d: '2026-12-01', t: '06:20', items: [
     'Bugfix: «Alle schliessen» in Stammdaten funktioniert jetzt korrekt (Sets werden geleert + Re-Render)',
@@ -2259,8 +2259,7 @@ function render() {
   const warnCount = r.msgs.filter(([t]) => t !== 'info').length;
   $('costSum').textContent = `CHF ${fmt(r.total)}${warnCount ? ` · ${warnCount} Hinweis${warnCount > 1 ? 'e' : ''}` : ''}`;
   $('costTable').tBodies[0].innerHTML = linesHtml(r.lines, true) + `<tr class="total"><td colspan="3">Total${r.valid.length > 1 ? ` (${r.valid.length} Techniker)` : ''}${r.sonder ? ' – nach Preisliste (Vergleich)' : ''}</td><td class="num">CHF ${fmt(r.total)}${eurTxt}</td></tr>`;
-  const grpCount = new Set(r.lines.map(l => l.grp)).size;
-  $('btnCostCollapse').hidden = grpCount < 2;
+  $('btnCostCollapse').hidden = r.lines.length === 0;
   const sb = $('sonderBox');
   if (r.sonder) {
     const so = r.sonder, dif = so.chf - r.total;
@@ -2359,7 +2358,6 @@ function renderList() {
 
 /* ---------- Stammdaten ---------- */
 const OPEN_K = new Set();
-let _stammRendering = false;
 function stammChanged() { fillSelects(); renderTechPick(); renderStdTable(); render(); }
 function touch(item) { item.updatedAt = Date.now(); changed(); stammChanged(); }
 function profileFor(land) {
@@ -2412,9 +2410,7 @@ function sonderHtml(k) {
 function renderKunden() {
   const q = $('kSearch').value.trim().toLowerCase();
   const list = DATA.kunden.slice().sort(byName).filter(k => !q || [k.name, k.ort, k.land, k.adresse, k.flughafen].join(' ').toLowerCase().includes(q));
-  _stammRendering = true;
   $('kundenList').innerHTML = list.length ? list.map(kundeHtml).join('') : `<p class="muted">${DATA.kunden.length ? 'Keine Treffer.' : 'Noch keine Kunden erfasst.'}</p>`;
-  _stammRendering = false;
 }
 const OPEN_T = new Set();
 const YEAR_MS = 365 * 864e5;
@@ -2474,9 +2470,7 @@ function techHtml(t) {
     </div></details>`;
 }
 function renderTechs() {
-  _stammRendering = true;
   $('techList').innerHTML = DATA.techniker.length ? DATA.techniker.slice().sort(byName).map(techHtml).join('') : '<p class="muted">Noch keine Techniker erfasst.</p>';
-  _stammRendering = false;
 }
 const TNUM = ['gepaeckKg', 'autoH', 'oevH', 'anreiseKm', 'oevRetourChf', 'parkenTagChf', 'taxiEinfachChf'];
 const MODUS = { auto: 'Auto', oev: 'ÖV', taxi: 'Taxi' };
@@ -3592,7 +3586,7 @@ document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
   const hdr = document.querySelector('header'), bar = document.getElementById('stammCloseBar');
   if (hdr && bar) bar.style.top = hdr.offsetHeight + 'px';
 })();
-stammTab.addEventListener('toggle', ev => { if (_stammRendering) return; const d = ev.target; const s2 = d.matches('details[data-kid]') ? OPEN_K : d.matches('details[data-tid]') ? OPEN_T : null; const id = d.dataset.kid || d.dataset.tid; if (s2) { if (d.open) s2.add(id); else s2.delete(id); } }, true);
+stammTab.addEventListener('toggle', ev => { const d = ev.target; if (!stammTab.contains(d)) return; const s2 = d.matches('details[data-kid]') ? OPEN_K : d.matches('details[data-tid]') ? OPEN_T : null; const id = d.dataset.kid || d.dataset.tid; if (s2) { if (d.open) s2.add(id); else s2.delete(id); } }, true);
 $('kSearch').addEventListener('input', renderKunden);
 const ratesTab = document.querySelector('section[data-tab="rates"]');
 ratesTab.addEventListener('change', onRatesChange);
