@@ -2394,13 +2394,13 @@
    "name": "PCCL Labels Pakistan (Pvt.) Limited",
    "adresse": "Plot No 254, Dehdih",
    "land": "PK",
-   "ort": "",
+   "ort": "75190 Karachi-Korangi Creek",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796105615681
+   "updatedAt": 1796105627458
   }
  ],
  "apiLog": [
@@ -2973,7 +2973,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105615681,
+ "updatedAt": 1796105627458,
  "reiseCache": {
   "flug": [],
   "transfer": [],
