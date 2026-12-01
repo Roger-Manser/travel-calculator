@@ -2947,12 +2947,20 @@
    "usd": 18.96,
    "text": "",
    "updatedAt": 1796104960672
+  },
+  {
+   "id": "api-mx4aiwq67svcq",
+   "typ": "stand",
+   "at": 1796104970286,
+   "usd": 18.96,
+   "text": "",
+   "updatedAt": 1796104970286
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796104960672,
+ "updatedAt": 1796104970286,
  "reiseCache": {
   "flug": [],
   "transfer": [],
