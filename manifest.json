@@ -2,7 +2,7 @@
   "name": "Gallus Travel Calculator",
   "short_name": "Travel Calc",
   "description": "Kalkulation von Technikereinsätzen (Reisekosten)",
-  "version": "8.2",
+  "version": "8.3",
   "lang": "de-CH",
   "start_url": "./",
   "scope": "./",

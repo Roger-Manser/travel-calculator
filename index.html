@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.2 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v8.3 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.2">
+<meta name="app-version" content="8.3">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,9 +446,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.2';
+const APP_VERSION = '8.3';
 const VERSION_HISTORY = [
-  { v: '8.2', d: '2026-12-01', t: '10:45', items: [
+  { v: '8.3', d: '2026-12-01', t: '11:00', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -3616,13 +3616,11 @@ document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
 stammTab.addEventListener('click', ev => {
   const sum = ev.target.closest('summary'); if (!sum) return;
   const d = sum.closest('details[data-kid], details[data-tid]'); if (!d) return;
-  // Nach dem click hat details den neuen open-Wert noch nicht – wir lesen ihn nach einem Tick
-  setTimeout(() => {
-    const s2 = d.dataset.kid !== undefined ? OPEN_K : OPEN_T;
-    const id = d.dataset.kid || d.dataset.tid;
-    if (d.open) s2.add(id); else s2.delete(id);
-    updateStammCloseBar();
-  }, 0);
+  // Beim click-Zeitpunkt ist d.open noch der ALTE Wert → !d.open = neuer Zustand nach Toggle
+  const s2 = d.dataset.kid !== undefined ? OPEN_K : OPEN_T;
+  const id = d.dataset.kid || d.dataset.tid;
+  if (!d.open) s2.add(id); else s2.delete(id);
+  updateStammCloseBar();
 });
 $('kSearch').addEventListener('input', renderKunden);
 const ratesTab = document.querySelector('section[data-tab="rates"]');
