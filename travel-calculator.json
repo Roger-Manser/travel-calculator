@@ -3653,12 +3653,23 @@
    "tout": 9488,
    "srch": 4,
    "updatedAt": 1796109986930
+  },
+  {
+   "id": "api-mx4jjhcd3pcnp",
+   "typ": "use",
+   "at": 1796120113549,
+   "usd": 0.0913,
+   "text": "API-Preistest: ZRH → CPH, morgen, Hin- und Rückflug, 1 Tag Einsatz",
+   "tin": 24986,
+   "tout": 2129,
+   "srch": 2,
+   "updatedAt": 1796120113549
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796110072206,
+ "updatedAt": 1796120113549,
  "reiseCache": {
   "flug": [],
   "transfer": [],
