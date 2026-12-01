@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796102998758,
+  "updatedAt": 1796105789210,
   "profiles": [
    {
     "id": "ch",
@@ -42,6 +42,18 @@
     "erfV2": true,
     "vsrc": {},
     "merged": true
+   },
+   {
+    "id": "mx4b0gm2phs2n",
+    "name": "Pakistan",
+    "cur": "EUR",
+    "erfV2": true,
+    "merged": true,
+    "hotel": "",
+    "car": "",
+    "spesen": 0,
+    "nk": 0,
+    "taxi": ""
    }
   ],
   "fx": {
@@ -2395,12 +2407,12 @@
    "adresse": "Plot No 254, Dehdih",
    "land": "Pakistan",
    "ort": "Karachi (Dehdih, Ebrahim Hyderi, Korangi Creek)",
-   "profileId": "",
+   "profileId": "mx4b0gm2phs2n",
    "flughafen": "KHI",
    "flughafenName": "Jinnah International Airport Karachi",
    "distanzKm": 22,
    "fahrzeitMin": 35,
-   "updatedAt": 1796105787059,
+   "updatedAt": 1796105789210,
    "waehrung": "PKR",
    "alternativen": [
     {
@@ -2997,7 +3009,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105787059,
+ "updatedAt": 1796105789210,
  "reiseCache": {
   "flug": [],
   "transfer": [],
