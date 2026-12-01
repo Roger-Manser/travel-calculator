@@ -2,20 +2,40 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796105789210,
+  "updatedAt": 1796105910661,
   "profiles": [
    {
     "id": "ch",
     "name": "Schweiz",
     "cur": "CHF",
     "hotel": "",
-    "car": "",
+    "car": 47,
     "spesen": 60,
     "nk": 10,
-    "taxi": "",
+    "taxi": 115,
     "erfV2": true,
-    "vsrc": {},
-    "merged": true
+    "vsrc": {
+     "car": {
+      "src": "api",
+      "at": 1796105910661
+     },
+     "km": {
+      "src": "api",
+      "at": 1796105910661
+     },
+     "taxi": {
+      "src": "api",
+      "at": 1796105910661
+     }
+    },
+    "merged": true,
+    "km": 0.14,
+    "apiStand": {
+     "at": 1796105910661,
+     "src": "api"
+    },
+    "apiBemerkung": "Treibstoff: TCS-Durchschnitt Bleifrei 95 2.10 CHF/l (Diesel 2.38 CHF/l, bei 5.5 l/100 km ca. 0.13 CHF/km). Mietwagen: Richtwert Wochenmiete inkl. Basis, Kompaktklasse ab ca. 41 CHF/Tag, keine km-Gebühr gefunden. Taxi: eigene Berechnung 30 km mit Grundtaxe ca. 7 CHF und 3.50 CHF/km. Hotel: keine verlässliche Quelle gefunden, daher null.",
+    "landesWaehrung": "CHF"
    },
    {
     "id": "de",
@@ -3004,12 +3024,23 @@
    "tout": 2690,
    "srch": 3,
    "updatedAt": 1796105787055
+  },
+  {
+   "id": "api-mx4b32bmegz1k",
+   "typ": "use",
+   "at": 1796105910658,
+   "usd": 0.1378,
+   "text": "Länderprofil Schweiz",
+   "tin": 34615,
+   "tout": 3860,
+   "srch": 3,
+   "updatedAt": 1796105910658
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796105821139,
+ "updatedAt": 1796105910661,
  "reiseCache": {
   "flug": [],
   "transfer": [],
