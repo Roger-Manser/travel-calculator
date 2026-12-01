@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.8 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v8.9 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.8">
+<meta name="app-version" content="8.9">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -23,7 +23,7 @@
 .budTab{width:100%;border-collapse:collapse;font-size:13px}.budTab td{padding:4px 6px;border-bottom:1px solid var(--line)}.budTab td.r{text-align:right;white-space:nowrap}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .theme{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
-#stammCloseBar{position:sticky;top:0;z-index:9;background:var(--card2);border-bottom:1px solid var(--line);padding:4px 16px;display:flex;justify-content:flex-end;margin-bottom:8px}
+#closeBar{position:sticky;top:0;z-index:9;background:var(--card2);border-bottom:1px solid var(--line);padding:4px 16px;display:flex;justify-content:flex-end;margin-bottom:8px}
 header{position:sticky;top:0;z-index:10;background:var(--hdr);box-shadow:var(--shadow);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 h1{font-size:17px;margin:0}
 .ver{background:var(--card2);color:var(--brand-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
@@ -141,6 +141,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <button data-tab="rates">Firmensätze</button>
   <button data-tab="settings">Einstellungen</button>
 </nav>
+<div id="closeBar" style="display:none"><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
 <main>
 
 <!-- ============ Kalkulation ============ -->
@@ -280,7 +281,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <!-- ============ Stammdaten ============ -->
 <section class="tab" data-tab="stamm" hidden>
-  <div id="stammCloseBar" style="display:none"><button class="btn sec sm" id="btnAlleSchliessen">Alle schliessen ✕</button></div>
   <div class="card"><h2>Kunden</h2>
     <p class="muted" style="margin-top:0">Adresse erfassen und «Adresse auswerten» klicken: Claude ermittelt per API Land, Ort, den nächsten geeigneten Flughafen, die Distanz und die Fahrzeit. Alle Werte bleiben änderbar.</p>
     <div class="row" style="margin-bottom:10px"><input id="kSearch" placeholder="Kunden suchen …" style="max-width:340px"><button class="btn sec" id="btnAddKunde">+ Kunde</button></div>
@@ -446,9 +446,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.8';
+const APP_VERSION = '8.9';
 const VERSION_HISTORY = [
-  { v: '8.8', d: '2026-12-01', t: '11:00', items: [
+  { v: '8.9', d: '2026-12-01', t: '11:00', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -3533,6 +3533,7 @@ function showTab(name) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   if (name === 'list') renderList();
   window.scrollTo(0, 0);
+  updateCloseBar();
 }
 function vhHtml() { return VERSION_HISTORY.map(h => `<h3>v${esc(h.v)} <span class="muted">${fmtDate(h.d)}${h.t ? ' ' + esc(h.t) : ''}${h.v === APP_VERSION ? ' · aktuell' : ''}</span></h3><ul>${h.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join(''); }
 function checkVersion() {
@@ -3599,27 +3600,27 @@ stammTab.addEventListener('focusout', ev => {
     delete t.dataset._apOrig;
   }
 });
-// Sticky «Alle schliessen»-Button: sichtbar wenn mind. eine Card offen ist
-function updateStammCloseBar() {
-  const bar = $('stammCloseBar'); if (!bar) return;
-  const stammSec = document.querySelector('section[data-tab="stamm"]');
-  const anyOpen = stammSec && [...stammSec.querySelectorAll('.card.coll')].some(c => !c.classList.contains('closed'));
+// Globale «Alle schliessen»-Bar: sichtbar wenn mind. eine Card offen ist (auf jedem Tab)
+function updateCloseBar() {
+  const bar = $('closeBar'); if (!bar) return;
+  const activeSec = document.querySelector('section.tab:not([hidden])');
+  const anyOpen = activeSec && [...activeSec.querySelectorAll('.card.coll')].some(c => !c.classList.contains('closed'));
   bar.style.display = anyOpen ? 'flex' : 'none';
 }
 document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
-  const stammSec = document.querySelector('section[data-tab="stamm"]');
-  stammSec.querySelectorAll('.card.coll').forEach(c => c.classList.add('closed'));
-  updateStammCloseBar();
+  const activeSec = document.querySelector('section.tab:not([hidden])');
+  if (activeSec) activeSec.querySelectorAll('.card.coll').forEach(c => c.classList.add('closed'));
+  updateCloseBar();
 });
 // Sticky bar top = Headerhöhe
 (function() {
-  const hdr = document.querySelector('header'), bar = document.getElementById('stammCloseBar');
+  const hdr = document.querySelector('header'), bar = $('closeBar');
   if (hdr && bar) bar.style.top = hdr.offsetHeight + 'px';
 })();
 function bindStammToggle() {}
-// Nach jedem Card-Toggle im Stammdaten-Tab Bar aktualisieren
-stammTab.addEventListener('click', ev => {
-  if (ev.target.closest('.card.coll > h2')) setTimeout(updateStammCloseBar, 0);
+// Nach jedem Card-Toggle Bar aktualisieren
+document.querySelector('main').addEventListener('click', ev => {
+  if (ev.target.closest('.card.coll > h2')) setTimeout(updateCloseBar, 0);
 });
 $('kSearch').addEventListener('input', renderKunden);
 const ratesTab = document.querySelector('section[data-tab="rates"]');
