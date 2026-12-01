@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v9.1 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.2 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="9.1">
+<meta name="app-version" content="9.2">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -454,9 +454,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '9.1';
+const APP_VERSION = '9.2';
 const VERSION_HISTORY = [
-  { v: '9.1', d: '2026-12-01', t: '11:30', items: [
+  { v: '9.2', d: '2026-12-01', t: '11:40', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -3665,7 +3665,7 @@ $('btnApiTest').addEventListener('click', async () => {
   try {
     const t0 = Date.now();
     // callClaude loggt intern – wir lesen den neuen Log-Eintrag danach aus
-    const content = await callClaude(
+    const r = await callClaude(
       `Suche für folgende Strecke die günstigsten Economy-Flüge und nenne Airline, Flugzeiten und Preis in CHF: ${route}`,
       3, undefined, `API-Preistest: ${route}`
     );
@@ -3676,7 +3676,7 @@ $('btnApiTest').addEventListener('click', async () => {
     const totalIn = neueEntries.reduce((s, e) => s + (e.tin || 0), 0);
     const totalOut = neueEntries.reduce((s, e) => s + (e.tout || 0), 0);
     const totalSrch = neueEntries.reduce((s, e) => s + (e.srch || 0), 0);
-    const antwort = (content || []).filter(b => b.type === 'text').map(b => b.text).join('\n') || '–';
+    const antwort = r.text || '–';
     res.innerHTML = `
       <div style="background:var(--card2);border-radius:8px;padding:12px;margin-bottom:10px">
         <b>Tokens (angezeigt):</b> ${fmt0(totalIn)}k in · ${fmt0(totalOut)}k out · ${totalSrch} Suchen<br>
