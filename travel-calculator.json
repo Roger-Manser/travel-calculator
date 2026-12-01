@@ -2388,6 +2388,19 @@
     "at": 1796038938918,
     "src": "api"
    }
+  },
+  {
+   "id": "mx4awczcyk1e2",
+   "name": "Neuer Kunde",
+   "adresse": "",
+   "land": "",
+   "ort": "",
+   "profileId": "",
+   "flughafen": "",
+   "flughafenName": "",
+   "distanzKm": "",
+   "fahrzeitMin": "",
+   "updatedAt": 1796105597880
   }
  ],
  "apiLog": [
@@ -2960,7 +2973,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796104970286,
+ "updatedAt": 1796105597880,
  "reiseCache": {
   "flug": [],
   "transfer": [],
