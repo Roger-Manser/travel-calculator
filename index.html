@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v9.4 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.6 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="9.4">
+<meta name="app-version" content="9.6">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -446,10 +446,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '9.4';
+const APP_VERSION = '9.6';
 const VERSION_HISTORY = [
-  { v: '9.4', d: '2026-12-01', t: '13:50', items: [
-    'Bugfix: Reise-Cache Flugstrecken – ap2 (Ziel-Flughafen) wird jetzt direkt aus dem Flug-Objekt (x.nach / hinflug.nach) gelesen statt fälschlicherweise aus LAST.k.flughafen; Flugstrecken werden nun korrekt gespeichert',
+  { v: '9.6', d: '2026-12-01', t: '14:18', items: [
+    'Feature: Reise-Cache wird vor API-Abfrage geprüft – gespeicherte Flugpreise für eine Strecke werden automatisch übernommen, keine unnötige API-Abfrage',
+    'Feature: Kalkulation aus Reise-Cache zeigt Hinweis mit Datum der gespeicherten Preise und Quelle «aus Reise-Cache»',
+    'Priorität: Manuell > Strecken-Speicher (früherer Einsatz) > Reise-Cache (Preise) > API',
   ] },
   { v: '8.0', d: '2026-12-01', t: '10:00', items: [
     'Bugfix: API-Kostenabschätzung korrigiert – Standardpreise auf Claude Haiku 5.5 gesetzt (Input 0.10, Output 0.50 pro Mio. Tokens statt fälschlicherweise Sonnet 5.5 mit 2/10)',
@@ -1796,7 +1798,7 @@ function calcCore() {
       if (rh > 0 && pc > 0) { if (!isFinite(st)) missingStd.add('x'); add(g, 'Reisezeit', home, 'Reisezeit Hin- und Rückreise', rh, 'h', st * pc, stCur, isFinite(st) ? rh * st * pc * stFx : 0, note + (pc !== 1 ? ` × ${fmt0(pc * 100)} %` : '')); } }
     if (!isTechAuto) {
     const fiN = sel.flugInfo && sel.flugInfo.hinflug ? [sel.flugInfo.hinflug.airline, sel.flugInfo.hinflug.flugnummern].filter(Boolean).join(' ') : '';
-    add(g, 'Flug', home, `Flug ${apLabel(t.flughafen)} – ${destL} · ${KL[C.cls]}`, 1, 'retour', fl, 'CHF', fl, [C.overridden ? 'Klasse manuell' : `Klasse automatisch${isFinite(C.dur) ? ` (Flug ${fmtH(C.dur)} ${C.cls === 'pe' ? '≥' : '<'} ${fmt0(C.lim)} h)` : ''}`, fiN, C.manual ? 'Preis manuell' : erfFl ? `Länderprofil ${p.name} (${cur} ${fmt(erfV('flug'))}${erfSrcTxt(p, 'flug') ? ', ' + erfSrcTxt(p, 'flug') : ''})` : (sel.flugInfo && sel.flugInfo.cache ? `aus Strecken-Speicher (${fmtDate(isoOf(sel.flugInfo.cache.at))})` : 'online ermittelt')].filter(Boolean).join(' · '));
+    add(g, 'Flug', home, `Flug ${apLabel(t.flughafen)} – ${destL} · ${KL[C.cls]}`, 1, 'retour', fl, 'CHF', fl, [C.overridden ? 'Klasse manuell' : `Klasse automatisch${isFinite(C.dur) ? ` (Flug ${fmtH(C.dur)} ${C.cls === 'pe' ? '≥' : '<'} ${fmt0(C.lim)} h)` : ''}`, fiN, C.manual ? 'Preis manuell' : erfFl ? `Länderprofil ${p.name} (${cur} ${fmt(erfV('flug'))}${erfSrcTxt(p, 'flug') ? ', ' + erfSrcTxt(p, 'flug') : ''})` : (sel.flugInfo && sel.flugInfo.cache ? `aus Strecken-Speicher (${fmtDate(isoOf(sel.flugInfo.cache.at))})` : sel.flugSrc === 'cache' && sel.flugInfo && sel.flugInfo.at ? `aus Reise-Cache (${fmtDate(isoOf(sel.flugInfo.at))})` : 'online ermittelt')].filter(Boolean).join(' · '));
     let gpv = 0;
     if (t.gepaeck) {
       const kg = num(t.gepaeckKg) || num(R.gepaeckKg) || 0;
@@ -1862,6 +1864,7 @@ function calcCore() {
     const rf = resFlight(t);
     fensterCheck(t, sel.flugInfo || rf).forEach(warn);
     if (sel.flugInfo && sel.flugInfo.cache) warn(`${t.name}: Flugdaten ${apLabel(t.flughafen)} – ${destL} aus Einsatz «${sel.flugInfo.cache.name}» vom ${fmtDate(isoOf(sel.flugInfo.cache.at))} übernommen (jünger als 3 Monate) – keine automatische Online-Ermittlung. Für aktuelle Preise und Flüge «Online recherchieren» manuell starten.`);
+    else if (sel.flugSrc === 'cache' && sel.flugInfo && sel.flugInfo.at) warn(`${t.name}: Flugpreise ${apLabel(t.flughafen)} – ${destL} aus dem Reise-Cache vom ${fmtDate(isoOf(sel.flugInfo.at))} (nur Preise, keine konkreten Flugzeiten) – für aktuelle Flüge «Online recherchieren» manuell starten.`);
     plan.push({ t, x, vorlauf, anr, rf, fd: rf ? num(rf.flugdauer_h) : NaN, ziel: k ? num(k.fahrzeitMin) / 60 : NaN, visRes: t.nationalitaet ? resVisa(t.nationalitaet) : null });
   });
   let km = NaN;
@@ -3247,16 +3250,38 @@ function applyRouteCache(r) {
   r.valid.forEach(({ sel, t }) => {
     if (sel.flugInfo) return;
     if (sel.flugManuell) return;
-    const hit = routeCache(String(t.flughafen || '').toUpperCase(), String(r.k.flughafen || '').toUpperCase());
-    if (!hit) { all = false; return; }
-    const fi = clone(hit.fi);
-    ['hinflug', 'rueckflug'].forEach(l => { if (fi[l]) fi[l].datum = ''; });
-    fi.cache = { id: hit.e.id, name: hit.e.name || 'Einsatz', at: hit.fi.at };
-    sel.flugInfo = fi; sel.flugSrc = 'speicher'; sel.flug = ''; sel.flugManuell = false;
-    const nk = t.nationalitaet ? natKey(t.nationalitaet) : null;
-    if (nk && !E.visa[nk] && hit.e.visa && hit.e.visa[nk]) E.visa[nk] = clone(hit.e.visa[nk]);
-    E.flugLog.push({ at: Date.now(), techId: sel.id, tech: t.name, klasse: '', hinflug: fi.hinflug || null, rueckflug: fi.rueckflug || null, preis: NaN, gepaeck: null, preise: fi.preise, quelle: `Strecken-Speicher: «${fi.cache.name}» vom ${fmtDate(isoOf(fi.cache.at))}`, auto: true });
-    applied = true;
+    const ap1 = String(t.flughafen || '').toUpperCase();
+    const ap2 = String(r.k.flughafen || '').toUpperCase();
+    // 1. Strecken-Speicher: früherer Einsatz mit identischer Route
+    const hit = routeCache(ap1, ap2);
+    if (hit) {
+      const fi = clone(hit.fi);
+      ['hinflug', 'rueckflug'].forEach(l => { if (fi[l]) fi[l].datum = ''; });
+      fi.cache = { id: hit.e.id, name: hit.e.name || 'Einsatz', at: hit.fi.at };
+      sel.flugInfo = fi; sel.flugSrc = 'speicher'; sel.flug = ''; sel.flugManuell = false;
+      const nk = t.nationalitaet ? natKey(t.nationalitaet) : null;
+      if (nk && !E.visa[nk] && hit.e.visa && hit.e.visa[nk]) E.visa[nk] = clone(hit.e.visa[nk]);
+      E.flugLog.push({ at: Date.now(), techId: sel.id, tech: t.name, klasse: '', hinflug: fi.hinflug || null, rueckflug: fi.rueckflug || null, preis: NaN, gepaeck: null, preise: fi.preise, quelle: `Strecken-Speicher: «${fi.cache.name}» vom ${fmtDate(isoOf(fi.cache.at))}`, auto: true });
+      applied = true; return;
+    }
+    // 2. Globaler Reise-Cache: gespeicherte Preise ohne konkreten Flug
+    if (ap1 && ap2) {
+      const eco = rcGetFlug(ap1, ap2, 'eco'), pe = rcGetFlug(ap1, ap2, 'pe'), bus = rcGetFlug(ap1, ap2, 'bus');
+      if (eco || pe || bus) {
+        const preise = {};
+        if (eco && isFinite(eco.chf)) preise.eco = eco.chf;
+        if (pe  && isFinite(pe.chf))  preise.pe  = pe.chf;
+        if (bus && isFinite(bus.chf)) preise.bus  = bus.chf;
+        if (Object.keys(preise).length) {
+          const srcAt = Math.max(...[eco, pe, bus].filter(Boolean).map(x => x.at || 0));
+          sel.flugInfo = { preise, gepaeck: {}, flugdauer_h: NaN, umstiege: NaN, hinflug: null, rueckflug: null, at: srcAt, quelle: 'reise-cache' };
+          sel.flugSrc = 'cache'; sel.flug = ''; sel.flugManuell = false;
+          E.flugLog.push({ at: Date.now(), techId: sel.id, tech: t.name, klasse: '', hinflug: null, rueckflug: null, preis: NaN, gepaeck: null, preise, quelle: `Reise-Cache: ${ap1}→${ap2} vom ${fmtDate(isoOf(srcAt))}`, auto: true });
+          applied = true; return;
+        }
+      }
+    }
+    all = false;
   });
   return { applied, all };
 }
