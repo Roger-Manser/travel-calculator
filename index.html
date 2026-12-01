@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v7.5 – posOf Auto-Modus Fix; kein Mietwagen vor Ort bei Direktfahrt -->
+<!-- Gallus Travel Calculator v7.6 – Alle schliessen in Stammdaten gefixt; Alle schliessen in Kostenübersicht neu -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="7.5">
+<meta name="app-version" content="7.6">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -217,7 +217,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="card"><h2>Reiseplan &amp; Einreise</h2>
     <div id="plan"></div>
   </div>
-  <div class="card"><h2>Kostenübersicht <span class="csum" id="costSum"></span></h2>
+  <div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center">Kostenübersicht <span class="csum" id="costSum"></span><button class="btn sec sm" id="btnCostCollapse" title="Alle Gruppen schliessen" hidden>Alle schliessen ✕</button></h2>
     <div style="overflow-x:auto">
     <table id="costTable"><thead><tr><th>Posten</th><th class="num">Menge</th><th class="num">Satz</th><th class="num">Betrag CHF</th></tr></thead><tbody></tbody></table>
     </div>
@@ -446,8 +446,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '7.5';
+const APP_VERSION = '7.6';
 const VERSION_HISTORY = [
+  { v: '7.6', d: '2026-12-01', t: '06:20', items: [
+    'Bugfix: «Alle schliessen» in Stammdaten funktioniert jetzt korrekt (Sets werden geleert + Re-Render)',
+    'Neu: «Alle schliessen»-Button in der Kostenübersicht – erscheint sobald mindestens eine Gruppe geöffnet ist',
+  ] },
   { v: '7.5', d: '2026-11-30', t: '13:30', items: [
     'Bugfix: Auto-Modus km-Kosten landeten in der Kundenansicht fälschlicherweise in der Flug-Kategorie → Kilometerpreis und km-Zahl nun korrekt',
     'Bugfix: Wenn alle Techniker mit eigenem Auto direkt zum Kunden fahren, wird kein Mietwagen vor Ort mehr kalkuliert',
@@ -2251,6 +2255,7 @@ function render() {
   const warnCount = r.msgs.filter(([t]) => t !== 'info').length;
   $('costSum').textContent = `CHF ${fmt(r.total)}${warnCount ? ` · ${warnCount} Hinweis${warnCount > 1 ? 'e' : ''}` : ''}`;
   $('costTable').tBodies[0].innerHTML = linesHtml(r.lines, true) + `<tr class="total"><td colspan="3">Total${r.valid.length > 1 ? ` (${r.valid.length} Techniker)` : ''}${r.sonder ? ' – nach Preisliste (Vergleich)' : ''}</td><td class="num">CHF ${fmt(r.total)}${eurTxt}</td></tr>`;
+  $('btnCostCollapse').hidden = OPEN_G.size === 0;
   const sb = $('sonderBox');
   if (r.sonder) {
     const so = r.sonder, dif = so.chf - r.total;
@@ -3567,12 +3572,10 @@ stammTab.addEventListener('focusout', ev => {
 });
 // Sticky «Alle schliessen»-Button: sichtbar wenn mind. ein Detail offen
 document.getElementById('btnAlleSchliessen').addEventListener('click', () => {
-  stammTab.querySelectorAll('details[data-kid], details[data-tid]').forEach(d => {
-    d.open = false;
-    const id = d.dataset.kid || d.dataset.tid;
-    if (d.dataset.kid) OPEN_K.delete(id);
-    if (d.dataset.tid) OPEN_T.delete(id);
-  });
+  OPEN_K.clear();
+  OPEN_T.clear();
+  renderKunden();
+  renderTechs();
 });
 // Sticky bar top = Headerhöhe
 (function() {
@@ -3628,7 +3631,9 @@ $('costTable').addEventListener('pointerdown', ev => { // pointerdown: greift au
   if (open) OPEN_G.add(g); else OPEN_G.delete(g);
   tr.classList.toggle('open', open);
   tr.parentElement.querySelectorAll('tr.gl').forEach(x => { if (x.dataset.gl === g) x.classList.toggle('hid', !open); });
+  const btn = $('btnCostCollapse'); if (btn) btn.hidden = OPEN_G.size === 0;
 });
+$('btnCostCollapse').addEventListener('click', () => { OPEN_G.clear(); render(); });
 $('budAuf').addEventListener('click', () => budBook('auf'));
 $('budStand').addEventListener('click', () => budBook('stand'));
 $('budList').addEventListener('click', ev => { const b = ev.target.closest('[data-budel]'); if (!b) return; if (!confirm('Diese Buchung löschen?')) return; const id = b.dataset.budel; DATA.deleted[id] = Date.now(); DATA.apiLog = DATA.apiLog.filter(e => e.id !== id); changed(); renderBudget(); });
