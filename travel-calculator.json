@@ -2939,12 +2939,20 @@
    "tout": 4,
    "srch": 0,
    "updatedAt": 1796104854143
+  },
+  {
+   "id": "api-mx4aipb4jpvva",
+   "typ": "auf",
+   "at": 1796104960672,
+   "usd": 18.96,
+   "text": "",
+   "updatedAt": 1796104960672
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796104854144,
+ "updatedAt": 1796104960672,
  "reiseCache": {
   "flug": [],
   "transfer": [],
