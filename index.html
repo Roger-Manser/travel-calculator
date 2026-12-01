@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v8.9 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.1 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="8.9">
+<meta name="app-version" content="9.1">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -411,6 +411,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <h3 style="margin:16px 0 6px;font-size:14px">Letzte Buchungen</h3>
     <div id="budList" class="muted">–</div>
   </div>
+  <div class="card" id="apiTestCard"><h2>⚗ API-Preistest (temporär)</h2>
+    <p class="muted" style="margin-top:0">Testet die Kostenberechnung mit einem definierten API-Call. Schätzkosten (App) vs. effektive Kosten (Anthropic Console) vergleichen.</p>
+    <div class="grid" style="margin-bottom:10px">
+      <label>Teststrecke<input id="apiTestRoute" value="ZRH → CPH, morgen, Hin- und Rückflug, 1 Tag Einsatz"></label>
+    </div>
+    <div class="row"><button class="btn" id="btnApiTest">▶ Test starten</button></div>
+    <div id="apiTestResult" style="margin-top:12px"></div>
+  </div>
   <div class="card"><h2>Reise-Cache</h2>
     <p class="muted" style="margin-top:0">Technikerübergreifend gespeicherte Reisedaten. Priorität: Manuell im Einsatz &gt; Früherer Einsatz &gt; Cache hier &gt; API. Preis editieren: Wert ändern und Enter drücken.</p>
     <h3 style="margin:12px 0 6px;font-size:14px">✈ Flugstrecken</h3>
@@ -446,9 +454,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '8.9';
+const APP_VERSION = '9.1';
 const VERSION_HISTORY = [
-  { v: '8.9', d: '2026-12-01', t: '11:00', items: [
+  { v: '9.1', d: '2026-12-01', t: '11:30', items: [
     'Bugfix: Stammdaten «Alle schliessen» – Bar jetzt korrekt ausgeblendet wenn nichts offen, und sichtbar wenn ≥1 Detail offen',
     'Bugfix: Kostenübersicht-Button ist jetzt Toggle (Alle aufklappen / Alle schliessen), sichtbar sobald Gruppen vorhanden',
     'Bugfix: API-Preis-Migration robuster – prüft jetzt String und Zahl (2 == \'2\')',
@@ -2433,7 +2441,7 @@ function renderKunden() {
   const list = DATA.kunden.slice().sort(byName).filter(k => !q || [k.name, k.ort, k.land, k.adresse, k.flughafen].join(' ').toLowerCase().includes(q));
   $('kundenList').innerHTML = list.length ? list.map(kundeHtml).join('') : `<p class="muted">${DATA.kunden.length ? 'Keine Treffer.' : 'Noch keine Kunden erfasst.'}</p>`;
   bindStammToggle();
-  updateStammCloseBar();
+  updateCloseBar();
 }
 const OPEN_T = new Set();
 const YEAR_MS = 365 * 864e5;
@@ -2495,7 +2503,7 @@ function techHtml(t) {
 function renderTechs() {
   $('techList').innerHTML = DATA.techniker.length ? DATA.techniker.slice().sort(byName).map(techHtml).join('') : '<p class="muted">Noch keine Techniker erfasst.</p>';
   bindStammToggle();
-  updateStammCloseBar();
+  updateCloseBar();
 }
 const TNUM = ['gepaeckKg', 'autoH', 'oevH', 'anreiseKm', 'oevRetourChf', 'parkenTagChf', 'taxiEinfachChf'];
 const MODUS = { auto: 'Auto', oev: 'ÖV', taxi: 'Taxi' };
@@ -3647,6 +3655,54 @@ document.querySelector('section[data-tab="settings"]').addEventListener('change'
 $('btnSync').addEventListener('click', () => syncNow(true));
 $('syncBtn').addEventListener('click', () => syncNow(true));
 $('btnTestApi').addEventListener('click', testApi);
+$('btnApiTest').addEventListener('click', async () => {
+  const res = $('apiTestResult'), route = $('apiTestRoute').value.trim() || 'ZRH → CPH';
+  res.innerHTML = '<span class="muted">⏳ Anfrage läuft…</span>';
+  // Guthaben vor dem Call
+  const calcGuthaben = () => { let g = 0; for (const e of DATA.apiLog) { if (e.typ === 'stand') g = e.usd; else if (e.typ === 'auf') g += e.usd; else if (e.typ === 'use') g -= e.usd; } return g; };
+  const guthabenVorher = calcGuthaben();
+  const logVorher = DATA.apiLog.length;
+  try {
+    const t0 = Date.now();
+    // callClaude loggt intern – wir lesen den neuen Log-Eintrag danach aus
+    const content = await callClaude(
+      `Suche für folgende Strecke die günstigsten Economy-Flüge und nenne Airline, Flugzeiten und Preis in CHF: ${route}`,
+      3, undefined, `API-Preistest: ${route}`
+    );
+    const ms = Date.now() - t0;
+    const guthabenNachher = calcGuthaben();
+    const neueEntries = DATA.apiLog.slice(logVorher);
+    const totalUsd = neueEntries.reduce((s, e) => s + (e.usd || 0), 0);
+    const totalIn = neueEntries.reduce((s, e) => s + (e.tin || 0), 0);
+    const totalOut = neueEntries.reduce((s, e) => s + (e.tout || 0), 0);
+    const totalSrch = neueEntries.reduce((s, e) => s + (e.srch || 0), 0);
+    const antwort = (content || []).filter(b => b.type === 'text').map(b => b.text).join('\n') || '–';
+    res.innerHTML = `
+      <div style="background:var(--card2);border-radius:8px;padding:12px;margin-bottom:10px">
+        <b>Tokens (angezeigt):</b> ${fmt0(totalIn)}k in · ${fmt0(totalOut)}k out · ${totalSrch} Suchen<br>
+        <b>App-Schätzung:</b> <b style="color:var(--brand-2)">$${totalUsd.toFixed(5)}</b><br>
+        <b>Guthaben:</b> $${guthabenVorher.toFixed(4)} → $${guthabenNachher.toFixed(4)} (−$${(guthabenVorher - guthabenNachher).toFixed(5)})<br>
+        <b>Dauer:</b> ${(ms/1000).toFixed(1)}s · ${neueEntries.length} API-Calls
+      </div>
+      <details><summary class="muted" style="cursor:pointer">Antwort anzeigen</summary><p style="margin-top:8px;white-space:pre-wrap;font-size:13px">${esc(antwort)}</p></details>
+      <p class="muted" style="margin-top:8px">👉 Effektive Kosten in der <a href="https://console.anthropic.com/settings/usage" target="_blank" rel="noopener">Anthropic Console (Usage)</a> prüfen und hier eingeben:<br>
+      <input id="apiTestEffektiv" inputmode="decimal" placeholder="Effektive Kosten USD (z.B. 0.00312)" style="margin-top:6px;max-width:280px">
+      <button class="btn sec sm" id="btnApiTestVergleich" style="margin-left:8px">Vergleichen</button></p>
+      <div id="apiTestVergleich"></div>`;
+    $('btnApiTestVergleich').addEventListener('click', () => {
+      const eff = num($('apiTestEffektiv').value);
+      if (!isFinite(eff) || eff <= 0) { $('apiTestVergleich').innerHTML = '<span class="muted">Bitte gültigen Betrag eingeben.</span>'; return; }
+      const diff = totalUsd - eff;
+      const faktor = eff > 0 ? (totalUsd / eff) : 0;
+      $('apiTestVergleich').innerHTML = `<div style="background:var(--card2);border-radius:8px;padding:12px;margin-top:8px">
+        <b>App-Schätzung:</b> $${totalUsd.toFixed(5)}<br>
+        <b>Effektiv (Console):</b> $${eff.toFixed(5)}<br>
+        <b>Differenz:</b> ${diff >= 0 ? '+' : ''}$${diff.toFixed(5)} (Faktor ${faktor.toFixed(2)}×)<br>
+        <b>Bewertung:</b> ${Math.abs(faktor - 1) < 0.2 ? '✅ Schätzung stimmt gut (±20%)' : faktor > 1.2 ? '⚠️ App überschätzt' : '⚠️ App unterschätzt'}
+      </div>`;
+    });
+  } catch(e) { res.innerHTML = `<span class="muted">Fehler: ${esc(e.message)}</span>`; }
+});
 $('offerPrev').addEventListener('change', onOfferEdit);
 $('offerPrev').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.dataset.oe) ev.target.blur(); });
 $('offerPrev').addEventListener('pointerdown', ev => { // pointerdown: greift auch, wenn ein Feld-Blur gleichzeitig neu zeichnet
