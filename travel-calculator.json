@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796109942604,
+  "updatedAt": 1796190166014,
   "profiles": [
    {
     "id": "ch",
@@ -127,8 +127,8 @@
   ],
   "fx": {
    "CHF": 1,
-   "EUR": 0.9153,
-   "USD": 0.8402
+   "EUR": 0.9193,
+   "USD": 0.8429
   },
   "classes": [
    {
@@ -190,11 +190,12 @@
   "ueZuschlag": 45,
   "ofRundung": 50,
   "fxStand": {
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "src": "EZB via Frankfurter"
   },
   "daily": {
-   "fx": "2026-12-01"
+   "fx": "2026-12-02",
+   "jahr": "2026-12-02"
   }
  },
  "einsaetze": [
@@ -3688,7 +3689,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796131251751,
+ "updatedAt": 1796190166014,
  "reiseCache": {
   "flug": [
    {
