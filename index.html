@@ -1,4 +1,4 @@
-<!-- Gallus Travel Calculator v9.7 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
+<!-- Gallus Travel Calculator v9.8 – Stammdaten-Btn: sichtbar/versteckt korrekt; Kostenübersicht-Btn: Toggle aufklappen/schliessen; API-Migration robust -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#151617">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="app-version" content="9.7">
+<meta name="app-version" content="9.8">
 <meta name="apple-mobile-web-app-title" content="Travel Calc">
 <style>
 :root{--bg:#151617;--card:#1e2022;--card2:#26292c;--line:#34373b;--ink:#ececec;--muted:#a3a6aa;--brand:#d07020;--brand-2:#f3a35c;--red:#ef6b6b;--amber:#e8c547;--input:#18191b;
@@ -419,6 +419,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <div id="rcTransList" class="muted">–</div>
     <h3 style="margin:16px 0 6px;font-size:14px">🚗 Direktfahrten Wohnort → Kunde</h3>
     <div id="rcAutoList" class="muted">–</div>
+    <h3 style="margin:16px 0 6px;font-size:14px">🏠 Anreise Wohnort → Heimflughafen</h3>
+    <div id="rcHeimList" class="muted">–</div>
   </div>
   <div class="card"><h2>Versionshistorie</h2><div class="vh" id="vhInfo"></div></div>
   <div class="card"><h2>Lokale Daten</h2>
@@ -446,8 +448,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const APP_VERSION = '9.7';
+const APP_VERSION = '9.8';
 const VERSION_HISTORY = [
+  { v: '9.8', d: '2026-12-02', t: '11:32', items: [
+    'Feature: Reise-Cache Typ «heimAnreise» – Wohnort→Flughafen-Daten pro Techniker werden gecacht (km, Fahrzeit, Kosten, Modus); Migration aus bestehenden Techniker-Stammdaten einmalig beim Start',
+  ] },
   { v: '9.7', d: '2026-12-01', t: '14:21', items: [
     'Feature: Migration v9.7: Flugpreise aus allen bestehenden Einsätzen werden einmalig in den Reise-Cache nachgeführt',
     'Feature: Kalkulation aus Reise-Cache zeigt Hinweis mit Datum und Quelle',
@@ -1304,10 +1309,11 @@ function ensureData(d) {
   d = d || {};
   d.rates = ensureRates(d.rates); d.deleted = d.deleted || {};
   d.einsaetze = d.einsaetze || []; d.techniker = d.techniker || []; d.kunden = d.kunden || []; d.apiLog = d.apiLog || [];
-  d.reiseCache = d.reiseCache || { flug: [], transfer: [], autoZiel: [] };
+  d.reiseCache = d.reiseCache || { flug: [], transfer: [], autoZiel: [], heimAnreise: [] };
   if (!d.reiseCache.flug) d.reiseCache.flug = [];
   if (!d.reiseCache.transfer) d.reiseCache.transfer = [];
   if (!d.reiseCache.autoZiel) d.reiseCache.autoZiel = [];
+  if (!d.reiseCache.heimAnreise) d.reiseCache.heimAnreise = [];
   if (!Array.isArray(d.aufgaben)) d.aufgaben = defaultAufgaben();
   if (!d.aufgaben.some(a => a.id === 'a-umb') && !d.deleted['a-umb']) d.aufgaben.splice(Math.min(3, d.aufgaben.length), 0, { id: 'a-umb', name: 'Umbau', art: 'Installationstechniker', updatedAt: 0 }); // Migration v1.7
   d.techniker.forEach(t => { // Migration v1.4: Standard-Zusatzgepäck
@@ -1366,6 +1372,29 @@ function ensureData(d) {
           if (idx >= 0) rc[idx] = entry; else rc.push(entry);
         }
       });
+    });
+    // Anreise Wohnort→Heimflughafen aus Techniker-Stammdaten
+    (d.techniker || []).forEach(t => {
+      if (!t.id || !t.flughafen) return;
+      const km = num(t.anreiseKm); if (!isFinite(km) || km <= 0) return;
+      const autoH = num(t.autoH), oevH = num(t.oevH);
+      const fahrzeitH = isFinite(autoH) ? autoH : isFinite(oevH) ? oevH : NaN;
+      if (!isFinite(fahrzeitH)) return;
+      const at = (t.anreiseStand && t.anreiseStand.at) || t.updatedAt || 0;
+      const key = t.id, rc = d.reiseCache.heimAnreise;
+      const existing = rc.find(x => x.key === key);
+      if (!existing || at > existing.at) {
+        const entry = {
+          key, tid: t.id, tName: t.name,
+          flughafen: String(t.flughafen).toUpperCase().slice(0, 3),
+          km, autoH: isFinite(autoH) ? autoH : NaN, oevH: isFinite(oevH) ? oevH : NaN,
+          oevRetourChf: num(t.oevRetourChf), parkenTagChf: num(t.parkenTagChf),
+          taxiEinfachChf: num(t.taxiEinfachChf), modus: t.anreiseModus || 'auto',
+          src: 'migration', at
+        };
+        const idx = rc.findIndex(x => x.key === key);
+        if (idx >= 0) rc[idx] = entry; else rc.push(entry);
+      }
     });
     d._rcMigrated = true;
   }
@@ -1623,8 +1652,27 @@ function rcSaveTransfer(ap, kid, kName, km, fahrzeitH, chf, modus, src) {
   if (idx >= 0) rc[idx] = entry; else rc.push(entry);
   changed();
 }
+function rcGetHeimAnreise(tid) {
+  return ((DATA.reiseCache || {}).heimAnreise || []).find(x => x.key === tid) || null;
+}
+function rcSaveHeimAnreise(t) {
+  if (!DATA.reiseCache) DATA.reiseCache = { flug: [], transfer: [], autoZiel: [], heimAnreise: [] };
+  if (!DATA.reiseCache.heimAnreise) DATA.reiseCache.heimAnreise = [];
+  const key = t.id, rc = DATA.reiseCache.heimAnreise;
+  const autoH = num(t.autoH), oevH = num(t.oevH);
+  const entry = {
+    key, tid: t.id, tName: t.name,
+    flughafen: String(t.flughafen || '').toUpperCase().slice(0, 3),
+    km: num(t.anreiseKm), autoH: isFinite(autoH) ? autoH : NaN, oevH: isFinite(oevH) ? oevH : NaN,
+    oevRetourChf: num(t.oevRetourChf), parkenTagChf: num(t.parkenTagChf),
+    taxiEinfachChf: num(t.taxiEinfachChf), modus: t.anreiseModus || 'auto',
+    src: 'api', at: Date.now()
+  };
+  const idx = rc.findIndex(x => x.key === key);
+  if (idx >= 0) rc[idx] = entry; else rc.push(entry);
+}
 function rcSaveAutoZiel(tid, kid, tName, kName, km, fahrzeitH, src) {
-  if (!DATA.reiseCache) DATA.reiseCache = { flug: [], transfer: [], autoZiel: [] };
+  if (!DATA.reiseCache) DATA.reiseCache = { flug: [], transfer: [], autoZiel: [], heimAnreise: [] };
   if (!DATA.reiseCache.autoZiel) DATA.reiseCache.autoZiel = [];
   const key = rcAutoKey(tid, kid), rc = DATA.reiseCache.autoZiel;
   const idx = rc.findIndex(x => x.key === key);
@@ -2583,6 +2631,7 @@ Fasse vor dem Ergebnis höchstens in 2–3 Sätzen zusammen. Antworte am Schluss
     const setT = (k, v) => { const m = /(\d{1,2}):(\d{2})/.exec(String(v || '')); if (m) t[k] = `${m[1].padStart(2, '0')}:${m[2]}`; };
     setT('oevErsteAb', j.oev_erste_ab); setT('oevErsteAn', j.oev_erste_an); setT('oevLetzteAb', j.oev_letzte_ab); setT('oevLetzteAn', j.oev_letzte_an);
     t.anreiseBemerkung = j.bemerkung || ''; t.anreiseStand = { at: Date.now(), src: 'api' };
+    rcSaveHeimAnreise(t);
     if (!quiet) OPEN_T.add(t.id);
     touch(t); renderTechs();
     const s = stat(); if (s) s.textContent = `Ausgewertet (${r.searches} Websuchen)`;
@@ -2979,7 +3028,7 @@ function canon(d) {
   out.updatedAt = d.updatedAt || 0;
   // reiseCache: nicht in LISTS, muss explizit übernommen werden
   const rc = d.reiseCache || {};
-  out.reiseCache = { flug: Array.isArray(rc.flug) ? rc.flug : [], transfer: Array.isArray(rc.transfer) ? rc.transfer : [], autoZiel: Array.isArray(rc.autoZiel) ? rc.autoZiel : [] };
+  out.reiseCache = { flug: Array.isArray(rc.flug) ? rc.flug : [], transfer: Array.isArray(rc.transfer) ? rc.transfer : [], autoZiel: Array.isArray(rc.autoZiel) ? rc.autoZiel : [], heimAnreise: Array.isArray(rc.heimAnreise) ? rc.heimAnreise : [] };
   return out;
 }
 function mergeData(local, remote) {
@@ -3593,6 +3642,19 @@ function renderReiseCache() {
       <td style="text-align:center;color:var(--muted)">${esc(fmtDat(x.at))}</td>
       <td>${delBtn('autoZiel', x.key)}</td></tr>`).join('')
     + `</table>` : '<span style="color:var(--muted)">Noch keine Direktfahrten gespeichert.</span>';
+  // Anreise Wohnort→Heimflughafen
+  const ha = DATA.reiseCache.heimAnreise || [];
+  $('rcHeimList').innerHTML = ha.length ? `<table style="width:100%;border-collapse:collapse;font-size:11pt">`
+    + `<tr><th style="text-align:left;padding:2px 6px">Techniker → Flughafen</th><th>km</th><th>Auto</th><th>ÖV</th><th>Modus</th><th>Datum</th><th></th></tr>`
+    + ha.map(x => `<tr>
+      <td style="padding:2px 6px">${esc(x.tName || x.tid)} → ${esc(x.flughafen || '–')}</td>
+      <td style="text-align:right">${isFinite(x.km) ? fmt0(x.km) : '–'}</td>
+      <td style="text-align:right">${isFinite(x.autoH) ? fmtH(x.autoH) : '–'}</td>
+      <td style="text-align:right">${isFinite(x.oevH) ? fmtH(x.oevH) : '–'}</td>
+      <td style="text-align:center;color:var(--muted)">${esc(x.modus || '–')}</td>
+      <td style="text-align:center;color:var(--muted)">${esc(fmtDat(x.at))}</td>
+      <td>${delBtn('heimAnreise', x.key)}</td></tr>`).join('')
+    + `</table>` : '<span style="color:var(--muted)">Noch keine Anreise-Daten gespeichert.</span>';
 }
 function renderSettings() {
   document.querySelectorAll('[data-cfg]').forEach(el => { const [a, b] = el.dataset.cfg.split('.'); el.value = CFG[a][b] ?? ''; });
@@ -3801,6 +3863,8 @@ document.querySelector('[data-tab="settings"]').addEventListener('click', ev => 
     DATA.reiseCache.transfer = DATA.reiseCache.transfer.filter(x => x.key !== rest[0]);
   } else if (typ === 'autoZiel') {
     DATA.reiseCache.autoZiel = DATA.reiseCache.autoZiel.filter(x => x.key !== rest[0]);
+  } else if (typ === 'heimAnreise') {
+    DATA.reiseCache.heimAnreise = (DATA.reiseCache.heimAnreise || []).filter(x => x.key !== rest[0]);
   }
   changed(); renderReiseCache();
 });
