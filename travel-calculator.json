@@ -3886,6 +3886,68 @@
     "src": "migration",
     "at": 1796039054551
    }
+  ],
+  "heimAnreise": [
+   {
+    "key": "mwqa1sita14sv",
+    "tid": "mwqa1sita14sv",
+    "tName": "Johannes Strauss",
+    "flughafen": "VIE",
+    "km": 21,
+    "autoH": 0.5,
+    "oevH": 0.8,
+    "oevRetourChf": 29.5,
+    "parkenTagChf": 0,
+    "taxiEinfachChf": 55,
+    "modus": "auto",
+    "src": "migration",
+    "at": 1795500910105
+   },
+   {
+    "key": "mwqbu6xr7rrcr",
+    "tid": "mwqbu6xr7rrcr",
+    "tName": "Andrej Cica",
+    "flughafen": "ZRH",
+    "km": 80,
+    "autoH": 1,
+    "oevH": 1.2,
+    "oevRetourChf": 62,
+    "parkenTagChf": 13.4,
+    "taxiEinfachChf": 210,
+    "modus": "oev",
+    "src": "migration",
+    "at": 1795419513487
+   },
+   {
+    "key": "mwsy0ezl0pttb",
+    "tid": "mwsy0ezl0pttb",
+    "tName": "Lars Baunack",
+    "flughafen": "ZRH",
+    "km": 40,
+    "autoH": 0.7,
+    "oevH": 0.75,
+    "oevRetourChf": 44,
+    "parkenTagChf": 27.86,
+    "taxiEinfachChf": 160,
+    "modus": "oev",
+    "src": "migration",
+    "at": 1796103110299
+   },
+   {
+    "key": "mwt9jjt153r8q",
+    "tid": "mwt9jjt153r8q",
+    "tName": "Achim Storch",
+    "flughafen": "FRA",
+    "km": 70,
+    "autoH": 1,
+    "oevH": 2.6,
+    "oevRetourChf": 35,
+    "parkenTagChf": 8.5,
+    "taxiEinfachChf": 140,
+    "modus": "taxi",
+    "src": "migration",
+    "at": 1795438270627
+   }
   ]
  }
 }
