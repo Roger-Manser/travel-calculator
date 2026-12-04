@@ -2717,7 +2717,7 @@
   },
   {
    "id": "mx8rfrpigtl7q",
-   "name": "Neuer Techniker",
+   "name": "Ibrahim Permarim",
    "nationalitaet": "",
    "wohnort": "",
    "flughafen": "ZRH",
@@ -2725,7 +2725,7 @@
    "gepaeckKg": 30,
    "arten": [],
    "anreiseModus": "auto",
-   "updatedAt": 1796375241990
+   "updatedAt": 1796375249096
   }
  ],
  "kunden": [
@@ -3701,7 +3701,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375241990,
+ "updatedAt": 1796375249096,
  "reiseCache": {
   "flug": [
    {
