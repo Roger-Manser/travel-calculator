@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796375528196,
+  "updatedAt": 1796375675603,
   "profiles": [
    {
     "id": "ch",
@@ -130,11 +130,36 @@
     "cur": "EUR",
     "erfV2": true,
     "merged": true,
-    "hotel": "",
-    "car": "",
+    "hotel": 55,
+    "car": 28,
     "spesen": 0,
     "nk": 0,
-    "taxi": ""
+    "taxi": 12.5,
+    "vsrc": {
+     "hotel": {
+      "src": "api",
+      "at": 1796375675603
+     },
+     "car": {
+      "src": "api",
+      "at": 1796375675603
+     },
+     "km": {
+      "src": "api",
+      "at": 1796375675603
+     },
+     "taxi": {
+      "src": "api",
+      "at": 1796375675603
+     }
+    },
+    "km": 0.078,
+    "apiStand": {
+     "at": 1796375675603,
+     "src": "api"
+    },
+    "apiBemerkung": "Kurs 1 EUR = ca. 7,21 CNY (Stand 3.12.2026). Benzin 8,614 CNY/L (Dezember 2026), umgerechnet ca. 1,20 EUR/L; 6,5 l/100 km, nur Treibstoff, keine km-Gebuehren angenommen. Hotel (ca. 400 CNY), Mietwagen (ca. 200 CNY/Tag, Basisversicherung inkl.) und Taxi (ca. 90 CNY fuer 20-40 km) sind Schaetzwerte, nicht aus Quellen belegt. Preise koennen je nach Stadt und Anbieter deutlich abweichen.",
+    "landesWaehrung": "CNY"
    }
   ],
   "fx": {
@@ -3770,12 +3795,23 @@
    "tout": 3219,
    "srch": 3,
    "updatedAt": 1796375487011
+  },
+  {
+   "id": "api-mx8rp2a7by1f9",
+   "typ": "use",
+   "at": 1796375675599,
+   "usd": 0.1267,
+   "text": "Länderprofil China",
+   "tin": 33434,
+   "tout": 2979,
+   "srch": 3,
+   "updatedAt": 1796375675599
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375564886,
+ "updatedAt": 1796375675603,
  "reiseCache": {
   "flug": [
    {
