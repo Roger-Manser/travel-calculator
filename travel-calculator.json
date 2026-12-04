@@ -2727,10 +2727,19 @@
     "Applikationstechniker"
    ],
    "anreiseModus": "oev",
-   "updatedAt": 1796375280126,
+   "updatedAt": 1796375301212,
    "maschinen": [
     "m-dig"
-   ]
+   ],
+   "anreiseKm": 98,
+   "autoH": 1.35,
+   "oevH": 1.6,
+   "parkenTagChf": 13.4,
+   "anreiseBemerkung": "Code ZHR gibt es nicht, angenommen ZRH. Distanz aus 61 Meilen umgerechnet (Routenplaner). Auto ca. 1 Std. 21 Min. ÖV: Direktzug ca. 1 Std. 37 Min. Parken: Online ab 94 CHF pro Woche (P60/P65), umgerechnet 94/7. Vor Ort P1-P4 56 CHF pro Tag. Billett, Taxi und Fahrplan nicht gefunden.",
+   "anreiseStand": {
+    "at": 1796375301212,
+    "src": "api"
+   }
   }
  ],
  "kunden": [
@@ -3701,12 +3710,23 @@
    "usd": 18.56,
    "text": "",
    "updatedAt": 1796131251751
+  },
+  {
+   "id": "api-mx8rh1edgdifg",
+   "typ": "use",
+   "at": 1796375301205,
+   "usd": 0.1366,
+   "text": "Anreise Ibrahim Perparim",
+   "tin": 38067,
+   "tout": 3047,
+   "srch": 3,
+   "updatedAt": 1796375301205
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375280126,
+ "updatedAt": 1796375301212,
  "reiseCache": {
   "flug": [
    {
@@ -3964,6 +3984,21 @@
     "modus": "taxi",
     "src": "migration",
     "at": 1795438270627
+   },
+   {
+    "key": "mx8rfrpigtl7q",
+    "tid": "mx8rfrpigtl7q",
+    "tName": "Ibrahim Perparim",
+    "flughafen": "ZHR",
+    "km": 98,
+    "autoH": 1.35,
+    "oevH": 1.6,
+    "oevRetourChf": null,
+    "parkenTagChf": 13.4,
+    "taxiEinfachChf": null,
+    "modus": "oev",
+    "src": "migration",
+    "at": 1796375301212
    }
   ]
  }
