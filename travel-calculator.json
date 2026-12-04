@@ -3028,7 +3028,7 @@
   },
   {
    "id": "mx8rk4nnblzdw",
-   "name": "Neuer Kunde",
+   "name": "Schreiner Group (Shanghai) Co., Ltd",
    "adresse": "",
    "land": "",
    "ort": "",
@@ -3037,7 +3037,7 @@
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796375445395
+   "updatedAt": 1796375452556
   }
  ],
  "apiLog": [
@@ -3739,7 +3739,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375445395,
+ "updatedAt": 1796375452556,
  "reiseCache": {
   "flug": [
    {
