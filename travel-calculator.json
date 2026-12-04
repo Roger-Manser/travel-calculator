@@ -2727,7 +2727,10 @@
     "Applikationstechniker"
    ],
    "anreiseModus": "auto",
-   "updatedAt": 1796375272023
+   "updatedAt": 1796375273182,
+   "maschinen": [
+    "m-dig"
+   ]
   }
  ],
  "kunden": [
@@ -3703,7 +3706,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375272023,
+ "updatedAt": 1796375273182,
  "reiseCache": {
   "flug": [
    {
