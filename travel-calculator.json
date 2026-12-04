@@ -2718,14 +2718,14 @@
   {
    "id": "mx8rfrpigtl7q",
    "name": "Ibrahim Perparim",
-   "nationalitaet": "",
-   "wohnort": "",
+   "nationalitaet": "Schweiz",
+   "wohnort": "Altstä",
    "flughafen": "ZRH",
    "gepaeck": false,
    "gepaeckKg": 30,
    "arten": [],
    "anreiseModus": "auto",
-   "updatedAt": 1796375257127
+   "updatedAt": 1796375260786
   }
  ],
  "kunden": [
@@ -3701,7 +3701,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375257127,
+ "updatedAt": 1796375260786,
  "reiseCache": {
   "flug": [
    {
