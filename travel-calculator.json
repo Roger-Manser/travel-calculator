@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796375675603,
+  "updatedAt": 1796375703984,
   "profiles": [
    {
     "id": "ch",
@@ -130,7 +130,7 @@
     "cur": "EUR",
     "erfV2": true,
     "merged": true,
-    "hotel": 55,
+    "hotel": 46,
     "car": 28,
     "spesen": 0,
     "nk": 0,
@@ -138,7 +138,7 @@
     "vsrc": {
      "hotel": {
       "src": "api",
-      "at": 1796375675603
+      "at": 1796375703984
      },
      "car": {
       "src": "api",
@@ -146,7 +146,7 @@
      },
      "km": {
       "src": "api",
-      "at": 1796375675603
+      "at": 1796375703984
      },
      "taxi": {
       "src": "api",
@@ -155,10 +155,10 @@
     },
     "km": 0.078,
     "apiStand": {
-     "at": 1796375675603,
+     "at": 1796375703984,
      "src": "api"
     },
-    "apiBemerkung": "Kurs 1 EUR = ca. 7,21 CNY (Stand 3.12.2026). Benzin 8,614 CNY/L (Dezember 2026), umgerechnet ca. 1,20 EUR/L; 6,5 l/100 km, nur Treibstoff, keine km-Gebuehren angenommen. Hotel (ca. 400 CNY), Mietwagen (ca. 200 CNY/Tag, Basisversicherung inkl.) und Taxi (ca. 90 CNY fuer 20-40 km) sind Schaetzwerte, nicht aus Quellen belegt. Preise koennen je nach Stadt und Anbieter deutlich abweichen.",
+    "apiBemerkung": "Kurs ca. 7,22 CNY je EUR. Hotel: Schätzung Mittelklasse in Stadt zweiter Stufe, 330 CNY. Benzin ca. 8,61 CNY/L (Quellen schwanken 8,00 bis 8,61), 6,5 l/100 km, ohne km-Gebühr. Mietwagen und Taxi: keine verlässlichen aktuellen Preise gefunden, daher null.",
     "landesWaehrung": "CNY"
    }
   ],
@@ -3806,12 +3806,23 @@
    "tout": 2979,
    "srch": 3,
    "updatedAt": 1796375675599
+  },
+  {
+   "id": "api-mx8rpo6kkz7ge",
+   "typ": "use",
+   "at": 1796375703980,
+   "usd": 0.127,
+   "text": "Länderprofil China",
+   "tin": 30360,
+   "tout": 3631,
+   "srch": 3,
+   "updatedAt": 1796375703980
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375675603,
+ "updatedAt": 1796375703984,
  "reiseCache": {
   "flug": [
    {
