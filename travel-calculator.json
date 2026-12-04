@@ -2720,12 +2720,14 @@
    "name": "Ibrahim Perparim",
    "nationalitaet": "Schweiz",
    "wohnort": "Altstätten",
-   "flughafen": "ZRH",
+   "flughafen": "ZHR",
    "gepaeck": false,
    "gepaeckKg": 30,
-   "arten": [],
+   "arten": [
+    "Applikationstechniker"
+   ],
    "anreiseModus": "auto",
-   "updatedAt": 1796375266390
+   "updatedAt": 1796375272023
   }
  ],
  "kunden": [
@@ -3701,7 +3703,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375266390,
+ "updatedAt": 1796375272023,
  "reiseCache": {
   "flug": [
    {
