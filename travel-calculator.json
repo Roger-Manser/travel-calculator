@@ -3817,12 +3817,23 @@
    "tout": 3631,
    "srch": 3,
    "updatedAt": 1796375703980
+  },
+  {
+   "id": "api-mx8rqcvbo9xdz",
+   "typ": "use",
+   "at": 1796375735975,
+   "usd": 0.3234,
+   "text": "Flüge Training GX000055",
+   "tin": 99461,
+   "tout": 7452,
+   "srch": 5,
+   "updatedAt": 1796375735975
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375703984,
+ "updatedAt": 1796375735975,
  "reiseCache": {
   "flug": [
    {
