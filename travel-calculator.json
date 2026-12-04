@@ -2,7 +2,7 @@
  "rates": {
   "stand": "2026-12-01",
   "verantwortlich": "",
-  "updatedAt": 1796285069391,
+  "updatedAt": 1796375528196,
   "profiles": [
    {
     "id": "ch",
@@ -123,6 +123,18 @@
     },
     "apiBemerkung": "Hotel: Richtwert aus Bischkek-Angeboten (ca. 60 USD), nicht Hauptstadt-Spitzenpreis; Mietwagen- und Taxipreise nicht verifiziert, daher null. Km-Kosten: AI-92 Bischkek 86,9 KGS/l, 6,5 l/100 km, ohne km-Gebühren; Kurs ca. 95,7 KGS/EUR (Schwankung 95-101). Industrieregionen wie Osch oder Tokmok nicht separat geprüft.",
     "landesWaehrung": "KGS"
+   },
+   {
+    "id": "mx8rlwjoej2ks",
+    "name": "China",
+    "cur": "EUR",
+    "erfV2": true,
+    "merged": true,
+    "hotel": "",
+    "car": "",
+    "spesen": 0,
+    "nk": 0,
+    "taxi": ""
    }
   ],
   "fx": {
@@ -3032,12 +3044,12 @@
    "adresse": "No.1688 Jiugong Road",
    "land": "China",
    "ort": "Jinshan (Bezirk Jinshan), Shanghai",
-   "profileId": "",
+   "profileId": "mx8rlwjoej2ks",
    "flughafen": "SHA",
    "flughafenName": "Shanghai Hongqiao International Airport",
    "distanzKm": 55,
    "fahrzeitMin": 40,
-   "updatedAt": 1796375487016,
+   "updatedAt": 1796375528196,
    "waehrung": "CNY",
    "alternativen": [
     {
@@ -3763,7 +3775,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375487016,
+ "updatedAt": 1796375528196,
  "reiseCache": {
   "flug": [
    {
