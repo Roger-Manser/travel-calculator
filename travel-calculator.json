@@ -3030,14 +3030,27 @@
    "id": "mx8rk4nnblzdw",
    "name": "Schreiner Group (Shanghai) Co., Ltd",
    "adresse": "No.1688 Jiugong Road",
-   "land": "CN",
-   "ort": "201506 Shanghai",
+   "land": "China",
+   "ort": "Jinshan (Bezirk Jinshan), Shanghai",
    "profileId": "",
-   "flughafen": "",
-   "flughafenName": "",
-   "distanzKm": "",
-   "fahrzeitMin": "",
-   "updatedAt": 1796375469171
+   "flughafen": "SHA",
+   "flughafenName": "Shanghai Hongqiao International Airport",
+   "distanzKm": 55,
+   "fahrzeitMin": 40,
+   "updatedAt": 1796375487016,
+   "waehrung": "CNY",
+   "alternativen": [
+    {
+     "iata": "PVG",
+     "name": "Shanghai Pudong International Airport",
+     "distanz_km": null
+    }
+   ],
+   "bemerkung": "Distanz und Fahrzeit beziehen sich auf Jinshan North, nicht exakt auf die Adresse. SHA hat weniger Europa-Verbindungen als PVG, daher Flugplan prüfen. Die Distanz PVG–Adresse wurde nicht verifiziert.",
+   "calcStand": {
+    "at": 1796375487016,
+    "src": "api"
+   }
   }
  ],
  "apiLog": [
@@ -3734,12 +3747,23 @@
    "tout": 3047,
    "srch": 3,
    "updatedAt": 1796375301205
+  },
+  {
+   "id": "api-mx8rl0rn3pu8x",
+   "typ": "use",
+   "at": 1796375487011,
+   "usd": 0.1417,
+   "text": "Kunde Schreiner Group (Shanghai) Co., Ltd",
+   "tin": 39773,
+   "tout": 3219,
+   "srch": 3,
+   "updatedAt": 1796375487011
   }
  ],
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375469171,
+ "updatedAt": 1796375487016,
  "reiseCache": {
   "flug": [
    {
