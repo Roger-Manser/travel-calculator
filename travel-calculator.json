@@ -3031,13 +3031,13 @@
    "name": "Schreiner Group (Shanghai) Co., Ltd",
    "adresse": "No.1688 Jiugong Road",
    "land": "CN",
-   "ort": "",
+   "ort": "201506 Shanghai",
    "profileId": "",
    "flughafen": "",
    "flughafenName": "",
    "distanzKm": "",
    "fahrzeitMin": "",
-   "updatedAt": 1796375460763
+   "updatedAt": 1796375469171
   }
  ],
  "apiLog": [
@@ -3739,7 +3739,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375460763,
+ "updatedAt": 1796375469171,
  "reiseCache": {
   "flug": [
    {
