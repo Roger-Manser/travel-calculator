@@ -2565,6 +2565,266 @@
    "ofCur": "EUR",
    "ofEdited": true,
    "ziel": "Kirgisistan"
+  },
+  {
+   "id": "mx8zt8vahx0po",
+   "name": "Training GX000055",
+   "gep": {},
+   "visa": {},
+   "aufgabeId": "a-train",
+   "kundeId": "mx8rk4nnblzdw",
+   "techs": [
+    {
+     "id": "mx8rfrpigtl7q",
+     "flug": "",
+     "reiseModus": "flug",
+     "role": "app",
+     "flugInfo": {
+      "hinflug": {
+       "datum": "2027-01-25",
+       "airline": "SWISS",
+       "flugnummern": "LX 188",
+       "von": "ZRH",
+       "ab": "12:55",
+       "nach": "PVG",
+       "an": "07:40 (+1 Tag)",
+       "umsteigeort": null,
+       "dauer_h": 11.75
+      },
+      "rueckflug": {
+       "datum": "2027-02-10",
+       "airline": null,
+       "flugnummern": null,
+       "von": null,
+       "ab": null,
+       "nach": "ZRH",
+       "an": null,
+       "umsteigeort": null,
+       "dauer_h": null
+      },
+      "flugdauer_h": 11.75,
+      "umstiege": 0,
+      "preise": {
+       "eco": 897
+      },
+      "gepaeck": {
+       "eco": 0,
+       "pe": 0,
+       "bus": 0
+      },
+      "quelle": "https://ci.wego.com/en/schedules/zrh/sha/flight-schedules-from-zurich-to-shanghai",
+      "at": 1796375853076
+     },
+     "flugManuell": false,
+     "flugSrc": "online"
+    }
+   ],
+   "profileId": "mx8rlwjoej2ks",
+   "auftrag": "GX000055",
+   "bemerkung": "",
+   "maschId": "m-dig",
+   "preis": "ic",
+   "ab": "2027-01-25",
+   "rueck": "2027-02-10",
+   "ueInst": "",
+   "ueTrain": "",
+   "ueInst2": "",
+   "ueTrain2": "",
+   "instTage": "15",
+   "training": false,
+   "handTage": "4",
+   "trainTage": "",
+   "klasse": "Economy",
+   "carMode": "auto",
+   "regel": "mit",
+   "man": {
+    "hotel": null,
+    "car": null,
+    "spesen": null
+   },
+   "ov": {
+    "hotel": "",
+    "car": "",
+    "spesen": "",
+    "nk": "",
+    "taxi": ""
+   },
+   "nkPausch": "",
+   "res": {
+    "at": 1796375853074,
+    "key": "{\"k\":\"mx8rk4nnblzdw\",\"ab\":\"2027-01-25\",\"i\":\"15\",\"tr\":false,\"h\":\"\",\"d\":\"\",\"t\":[\"mx8rfrpigtl7q:\"]}",
+    "auto": false,
+    "model": "claude-haiku-5-5",
+    "searches": 5,
+    "cur": "EUR",
+    "trip": "ZHR–SHA · 25.01.2027–10.02.2027",
+    "data": {
+     "fluege": [
+      {
+       "techniker": "Ibrahim Perparim",
+       "von": "ZRH",
+       "nach": "PVG",
+       "flugdauer_h": 11.75,
+       "umstiege": 0,
+       "preise_chf": {
+        "economy": 897,
+        "premium_economy": null,
+        "business": null
+       },
+       "zusatzgepaeck_chf": {
+        "economy": 0,
+        "premium_economy": 0,
+        "business": 0
+       },
+       "hinflug": {
+        "datum": "2027-01-25",
+        "airline": "SWISS",
+        "flugnummern": "LX 188",
+        "von": "ZRH",
+        "ab": "12:55",
+        "nach": "PVG",
+        "an": "07:40 (+1 Tag)",
+        "umsteigeort": null,
+        "dauer_h": 11.75
+       },
+       "rueckflug": {
+        "datum": "2027-02-10",
+        "airline": null,
+        "flugnummern": null,
+        "von": null,
+        "ab": null,
+        "nach": "ZRH",
+        "an": null,
+        "umsteigeort": null,
+        "dauer_h": null
+       },
+       "quelle": "https://ci.wego.com/en/schedules/zrh/sha/flight-schedules-from-zurich-to-shanghai",
+       "bemerkung": "Hinflug ist ein Direktflug nach Shanghai Pudong (PVG), nicht nach Hongqiao (SHA); die Weiterreise nach Jinshan muss separat geplant werden. Abflug 12:55 liegt nach der Frühestabflugzeit 08:36. Der Fahrplan ist nicht für 2027-01-25 bestätigt. Der Rückflug (PVG/SHA nach ZRH, Landung bis 20:54) wurde nicht verifiziert und ist manuell zu suchen. Der Preis von 897 CHF (Economy, Hin- und Rückflug) ist ein Cathay-Pacific-Richtwert für ZRH–PVG im Zeitraum 09.01.–30.03.2027, kein Buchungspreis. Premium Economy und Business: keine Angaben gefunden. Zusatzgepäck: keines gefordert, daher 0 CHF."
+      }
+     ],
+     "wechselkurs": {
+      "chf_pro_einheit": 0.9212,
+      "waehrung": "EUR"
+     },
+     "visa": [
+      {
+       "nationalitaet": "Schweiz",
+       "benoetigt": "ja",
+       "art": "Z-Visum (Arbeitsvisum) mit anschliessender Arbeitsbewilligung und Aufenthaltsbewilligung; visumfreie Einreise (30 Tage) gilt nur für Geschäftsbesuche, nicht für Montagearbeit",
+       "kosten_chf": null,
+       "vorlauf_tage": null,
+       "hinweis": "Die visumfreie Einreise für Schweizer Passinhaber (bis 30 Tage, Geschäftszwecke) wurde laut Berichten vom 1. Dezember 2026 bis 31. Dezember 2028 verlängert. Arbeit ist aber nicht abgedeckt: Arbeitstätigkeiten erfordern eine vorherige Genehmigung und das passende Visum; Arbeit auf Visumfrei-Einreise kann zu Bussen führen. Die Arbeitsbewilligung ist innerhalb von 30 Tagen nach Einreise zu beantragen. Kosten und Bearbeitungsdauer konnten nicht ermittelt werden; die Angaben bei der chinesischen Botschaft/Visastelle und einem Dienstleister prüfen."
+      }
+     ],
+     "zusammenfassung": "Für ZRH–SHA gibt es keinen Direktflug; die verifizierte Hinflugoption ist SWISS LX 188 nach Shanghai Pudong, der Rückflug ist noch offen. Der Economy-Richtwert liegt bei rund 897 CHF, Premium Economy und Business konnten nicht ermittelt werden. Für Montagearbeit braucht der Techniker trotz visumfreier Einreise ein Z-Visum und eine Arbeitsbewilligung.",
+     "quellen": [
+      {
+       "titel": "Flight schedules Zurich to Shanghai (Wego)",
+       "url": "https://ci.wego.com/en/schedules/zrh/sha/flight-schedules-from-zurich-to-shanghai"
+      },
+      {
+       "titel": "Flüge Zürich – Festlandchina (Cathay Pacific)",
+       "url": "https://flights.cathaypacific.com/destinations/de_CH/flights-from-zurich-to-chinese-mainland"
+      },
+      {
+       "titel": "Flights from Zürich to Shanghai (Flightroutes)",
+       "url": "https://www.flightroutes.com/ZRH-SHA"
+      },
+      {
+       "titel": "EUR to CHF exchange rate (exchange-rates.org)",
+       "url": "https://www.exchange-rates.org/converter/eur-chf"
+      },
+      {
+       "titel": "Notice on extension of visa exemption for Swiss citizens (Chinese Embassy Bern)",
+       "url": "https://ch.china-embassy.gov.cn/fra/zytz/202511/t20251104_11746885.htm"
+      },
+      {
+       "titel": "China visa-free extended to 2028 (MENAFN)",
+       "url": "https://menafn.com/1112059751/China-Extends-Visa-Free-Entry-For-49-Countries-Until-2028"
+      },
+      {
+       "titel": "Switzerland Global Enterprise – China Business Travel Guide",
+       "url": "https://www.s-ge.com/ja/downloads/11589/2025_E_x_x_Website_GatedContent_Text_CT9_EN-China-business-guide.pdf"
+      }
+     ]
+    },
+    "sources": [
+     {
+      "url": "https://ci.wego.com/en/schedules/zrh/sha/flight-schedules-from-zurich-to-shanghai",
+      "title": "Flight schedules Zurich to Shanghai (Wego)"
+     },
+     {
+      "url": "https://flights.cathaypacific.com/destinations/de_CH/flights-from-zurich-to-chinese-mainland",
+      "title": "Flüge Zürich – Festlandchina (Cathay Pacific)"
+     },
+     {
+      "url": "https://www.flightroutes.com/ZRH-SHA",
+      "title": "Flights from Zürich to Shanghai (Flightroutes)"
+     },
+     {
+      "url": "https://www.exchange-rates.org/converter/eur-chf",
+      "title": "EUR to CHF exchange rate (exchange-rates.org)"
+     },
+     {
+      "url": "https://ch.china-embassy.gov.cn/fra/zytz/202511/t20251104_11746885.htm",
+      "title": "Notice on extension of visa exemption for Swiss citizens (Chinese Embassy Bern)"
+     },
+     {
+      "url": "https://menafn.com/1112059751/China-Extends-Visa-Free-Entry-For-49-Countries-Until-2028",
+      "title": "China visa-free extended to 2028 (MENAFN)"
+     },
+     {
+      "url": "https://www.s-ge.com/ja/downloads/11589/2025_E_x_x_Website_GatedContent_Text_CT9_EN-China-business-guide.pdf",
+      "title": "Switzerland Global Enterprise – China Business Travel Guide"
+     },
+     {
+      "url": "https://www.kayak.com/flight-routes/Zurich-ZRH/Shanghai-Hongqiao-Intl-SHA",
+      "title": "Cheap Flights from Zurich to Shanghai Hongqiao Intl"
+     },
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-zurich-to-shanghai.html",
+      "title": "Find Cheap Flights from Zürich to Shanghai (ZRH - SHA) - Google Flights"
+     },
+     {
+      "url": "https://www.flightconnections.com/flights-from-zrh-to-sha",
+      "title": "Flights from Zürich to Shanghai: ZRH to SHA Flights + Flight Schedules"
+     }
+    ]
+   },
+   "ofEdit": {
+    "all|travel": {
+     "cur": "EUR",
+     "qty": 40
+    },
+    "all|flight": {
+     "cur": "EUR",
+     "qty": 1,
+     "amt": 3000
+    },
+    "all|carkm": {
+     "cur": "EUR",
+     "qty": 0,
+     "ppu": 0
+    },
+    "all|rental": {
+     "cur": "EUR",
+     "qty": 0,
+     "ppu": 0
+    },
+    "all|acc": {
+     "cur": "EUR",
+     "qty": 20
+    }
+   },
+   "useApi": true,
+   "ovSrc": {},
+   "createdAt": 1796389307686,
+   "updatedAt": 1796389307686,
+   "total": 27963.601066,
+   "ofTotal": 34200,
+   "ofCur": "EUR",
+   "ofEdited": true,
+   "ziel": "China"
   }
  ],
  "aufgaben": [
@@ -3855,7 +4115,7 @@
  "deleted": {
   "mwsuqtt79w38b": 1795415123283
  },
- "updatedAt": 1796375853076,
+ "updatedAt": 1796389307687,
  "reiseCache": {
   "flug": [
    {
@@ -3929,6 +4189,15 @@
     "chf": 564,
     "src": "migration",
     "at": 1796109986933
+   },
+   {
+    "key": "ZHR>PVG",
+    "ap1": "ZHR",
+    "ap2": "PVG",
+    "klasse": "eco",
+    "chf": 897,
+    "src": "migration",
+    "at": 1796375853076
    }
   ],
   "transfer": [
@@ -4027,6 +4296,18 @@
     "modus": "Mietwagen",
     "src": "migration",
     "at": 1796109849540
+   },
+   {
+    "key": "SHA>mx8rk4nnblzdw",
+    "ap": "SHA",
+    "kid": "mx8rk4nnblzdw",
+    "kName": "Schreiner Group (Shanghai) Co., Ltd",
+    "km": 55,
+    "fahrzeitH": 0.6666666666666666,
+    "chf": null,
+    "modus": "Mietwagen",
+    "src": "migration",
+    "at": 1796375487016
    }
   ],
   "autoZiel": [
